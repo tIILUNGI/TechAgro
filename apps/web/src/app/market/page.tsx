@@ -61,8 +61,8 @@ export default function MarketPage() {
     try { await api.updateOrder(id, { status: "fulfilled" }); await load(); } catch (e) { setMsg(e instanceof Error ? e.message : "Erro."); }
   }
 
-  const stockName = (id: string) => stock.find((s) => s.id === id)?.product_name || "—";
-  const listingTitle = (id: string) => listings.find((l) => l.id === id)?.title || "—";
+  const stockName = (id: string) => stock.find((s) => s.id === id)?.product_name || "-";
+  const listingTitle = (id: string) => listings.find((l) => l.id === id)?.title || "-";
 
   return (
     <div className="space-y-6">

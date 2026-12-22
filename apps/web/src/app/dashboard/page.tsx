@@ -56,14 +56,14 @@ function toNum(v: unknown): number {
 }
 
 function fmtDate(v?: string | null) {
-  if (!v) return "—";
+  if (!v) return "-";
   const d = new Date(v);
   if (Number.isNaN(d.getTime())) return v;
   return d.toLocaleDateString("pt-PT", { day: "2-digit", month: "short" });
 }
 
 function fmtDateTime(v?: string | null) {
-  if (!v) return "—";
+  if (!v) return "-";
   const d = new Date(v);
   if (Number.isNaN(d.getTime())) return v;
   return d.toLocaleString("pt-PT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -140,8 +140,8 @@ export default function DashboardPage() {
 
   useEffect(() => { load(); }, []);
 
-  const farmName = (id: string) => farms.find((f) => f.id === id)?.name || "—";
-  const parcelName = (id: string) => parcels.find((p) => p.id === id)?.name || "—";
+  const farmName = (id: string) => farms.find((f) => f.id === id)?.name || "-";
+  const parcelName = (id: string) => parcels.find((p) => p.id === id)?.name || "-";
 
   const activeCycles = cycles.filter((c) => c.status === "active").length;
   const plannedCycles = cycles.filter((c) => c.status === "planned").length;
@@ -277,7 +277,7 @@ export default function DashboardPage() {
         <KpiCard
           icon={Satellite}
           label="Saúde média (NDVI)"
-          value={avgNdvi == null ? "—" : avgNdvi.toFixed(2)}
+          value={avgNdvi == null ? "-" : avgNdvi.toFixed(2)}
           note={avgNdvi == null ? "Sem observações satélite" : "Baseado na última observação por parcela"}
           accent="#A5D66F"
           extra={healthPct != null ? <MiniGauge pct={healthPct} color="#A5D66F" /> : undefined}
@@ -293,7 +293,7 @@ export default function DashboardPage() {
         <KpiCard
           icon={Tractor}
           label="Produção colhida"
-          value={totalHarvestQty > 0 ? `${totalHarvestQty.toLocaleString("pt-PT")}` : "—"}
+          value={totalHarvestQty > 0 ? `${totalHarvestQty.toLocaleString("pt-PT")}` : "-"}
           note={totalHarvestQty > 0 ? `${harvestUnit} registados (${harvests.length} lotes)` : "Sem registos de colheita"}
           accent="#D4A84B"
           extra={<div className="text-right"><span className="text-[11px] text-white/40">lotes</span><div className="text-lg font-semibold text-white/90">{harvests.length}</div></div>}
@@ -415,7 +415,7 @@ export default function DashboardPage() {
                     <p className="truncate text-[11px] text-white/40">{p.farm}{p.area_ha ? ` · ${toNum(p.area_ha).toLocaleString("pt-PT")} ha` : ""}</p>
                   </div>
                   <div className="ml-3 text-right">
-                    <p className={`text-sm font-semibold ${p.tone}`}>{p.ndvi == null ? "—" : p.ndvi.toFixed(2)}</p>
+                    <p className={`text-sm font-semibold ${p.tone}`}>{p.ndvi == null ? "-" : p.ndvi.toFixed(2)}</p>
                     <p className="text-[10px] text-white/35">NDVI</p>
                   </div>
                 </div>
@@ -484,10 +484,10 @@ export default function DashboardPage() {
 
             {latestClimate ? (
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <MiniMetric icon={ThermometerSun} label="Temp. máx." value={latestClimate.temp_max_c == null ? "—" : `${toNum(latestClimate.temp_max_c).toFixed(1)} °C`} />
-                <MiniMetric icon={Droplets} label="Precipitação" value={latestClimate.precipitation_mm == null ? "—" : `${toNum(latestClimate.precipitation_mm).toFixed(1)} mm`} />
-                <MiniMetric icon={CloudSun} label="Humidade" value={latestClimate.humidity_pct == null ? "—" : `${toNum(latestClimate.humidity_pct).toFixed(0)} %`} />
-                <MiniMetric icon={Wind} label="Vento" value={latestClimate.wind_speed_ms == null ? "—" : `${toNum(latestClimate.wind_speed_ms).toFixed(1)} m/s`} />
+                <MiniMetric icon={ThermometerSun} label="Temp. máx." value={latestClimate.temp_max_c == null ? "-" : `${toNum(latestClimate.temp_max_c).toFixed(1)} °C`} />
+                <MiniMetric icon={Droplets} label="Precipitação" value={latestClimate.precipitation_mm == null ? "-" : `${toNum(latestClimate.precipitation_mm).toFixed(1)} mm`} />
+                <MiniMetric icon={CloudSun} label="Humidade" value={latestClimate.humidity_pct == null ? "-" : `${toNum(latestClimate.humidity_pct).toFixed(0)} %`} />
+                <MiniMetric icon={Wind} label="Vento" value={latestClimate.wind_speed_ms == null ? "-" : `${toNum(latestClimate.wind_speed_ms).toFixed(1)} m/s`} />
               </div>
             ) : (
               <div className="mt-4 rounded-xl border border-dashed border-white/10 bg-white/[0.02] p-4 text-xs text-white/45">

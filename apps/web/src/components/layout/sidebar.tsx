@@ -109,7 +109,7 @@ export function Sidebar() {
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-white/90">{user?.full_name || "Utilizador"}</p>
-              <p className="truncate text-[11px] text-white/40">{user?.role || "—"}</p>
+              <p className="truncate text-[11px] text-white/40">{user?.role || "-"}</p>
             </div>
           </div>
         </div>

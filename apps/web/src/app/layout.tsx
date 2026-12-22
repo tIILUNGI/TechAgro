@@ -11,7 +11,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TECAGRO — Intelligent Agriculture Ecosystem",
+  title: "TECAGRO - Intelligent Agriculture Ecosystem",
   description: "Plataforma integrada de inteligência agrícola para produção, colheita, pós-colheita e mercado.",
 };
 

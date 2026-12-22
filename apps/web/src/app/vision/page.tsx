@@ -49,7 +49,7 @@ export default function VisionPage() {
     finally { setSaving(false); }
   }
 
-  const parcelName = (id?: string | null) => parcels.find((p) => p.id === id)?.name || (id ? id.slice(0, 8) : "—");
+  const parcelName = (id?: string | null) => parcels.find((p) => p.id === id)?.name || (id ? id.slice(0, 8) : "-");
 
   return (
     <div className="space-y-6">

@@ -153,7 +153,7 @@ export default function PostHarvestPage() {
           )}
           <div className="overflow-x-auto">{qas.length===0 ? <p className="text-sm text-brand-muted">Sem avaliações.</p> : (
             <table className="min-w-full text-sm"><thead><tr className="border-b border-brand-line text-left text-xs uppercase tracking-wide text-brand-muted"><th className="py-2 pr-3">Data</th><th className="py-2 pr-3">Grau</th><th className="py-2 pr-3">Humidade</th><th className="py-2 pr-3">Defeitos</th><th className="py-2 pr-3">Temp</th><th className="py-2 pr-3">Estado</th></tr></thead><tbody>
-              {qas.map((q)=>(<tr key={q.id} className="border-b border-brand-line/70"><td className="py-2 pr-3">{formatDate(q.assessed_date)}</td><td className="py-2 pr-3">{q.grade || "—"}</td><td className="py-2 pr-3">{q.moisture_pct ?? "—"}</td><td className="py-2 pr-3">{q.defects_pct ?? "—"}</td><td className="py-2 pr-3">{q.temperature_c ?? "—"}</td><td className="py-2 pr-3"><Badge tone={q.status==="passed"?"green":q.status==="failed"?"danger":"gold"}>{q.status}</Badge></td></tr>))}
+              {qas.map((q)=>(<tr key={q.id} className="border-b border-brand-line/70"><td className="py-2 pr-3">{formatDate(q.assessed_date)}</td><td className="py-2 pr-3">{q.grade || "-"}</td><td className="py-2 pr-3">{q.moisture_pct ?? "-"}</td><td className="py-2 pr-3">{q.defects_pct ?? "-"}</td><td className="py-2 pr-3">{q.temperature_c ?? "-"}</td><td className="py-2 pr-3"><Badge tone={q.status==="passed"?"green":q.status==="failed"?"danger":"gold"}>{q.status}</Badge></td></tr>))}
             </tbody></table>
           )}</div>
         </CardContent>
@@ -173,7 +173,7 @@ export default function PostHarvestPage() {
           )}
           {readings.length===0 ? <p className="text-sm text-brand-muted">Sem leituras.</p> : (
             <div className="overflow-x-auto"><table className="min-w-full text-sm"><thead><tr className="border-b border-brand-line text-left text-xs uppercase tracking-wide text-brand-muted"><th className="py-2 pr-3">Data/hora</th><th className="py-2 pr-3">Temp</th><th className="py-2 pr-3">Humidade</th><th className="py-2 pr-3">Local</th></tr></thead><tbody>
-              {readings.map((r)=>(<tr key={r.id} className="border-b border-brand-line/70"><td className="py-2 pr-3">{formatDate(r.recorded_at)}</td><td className="py-2 pr-3">{r.temperature_c ?? "—"}</td><td className="py-2 pr-3">{r.humidity_pct ?? "—"}</td><td className="py-2 pr-3">{r.location || "—"}</td></tr>))}
+              {readings.map((r)=>(<tr key={r.id} className="border-b border-brand-line/70"><td className="py-2 pr-3">{formatDate(r.recorded_at)}</td><td className="py-2 pr-3">{r.temperature_c ?? "-"}</td><td className="py-2 pr-3">{r.humidity_pct ?? "-"}</td><td className="py-2 pr-3">{r.location || "-"}</td></tr>))}
             </tbody></table></div>
           )}
         </CardContent>

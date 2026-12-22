@@ -59,7 +59,7 @@ export function Header() {
             </div>
             <div className="hidden text-left sm:block">
               <div className="max-w-[160px] truncate text-sm font-medium leading-tight text-white">{user?.full_name || "Utilizador"}</div>
-              <div className="max-w-[160px] truncate text-[11px] leading-tight text-white/45">{user?.role || "—"}</div>
+              <div className="max-w-[160px] truncate text-[11px] leading-tight text-white/45">{user?.role || "-"}</div>
             </div>
             <button
               type="button"

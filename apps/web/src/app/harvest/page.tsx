@@ -79,7 +79,7 @@ export default function HarvestPage() {
   }
 
   const parcelName = (id: string) => parcels.find((p) => p.id === id)?.name || id.slice(0, 8);
-  const cycleName = (id?: string | null) => cycles.find((c) => c.id === id)?.crop_name || "—";
+  const cycleName = (id?: string | null) => cycles.find((c) => c.id === id)?.crop_name || "-";
   const parcelCycles = cycles.filter((c) => c.parcel_id === form.parcel_id);
 
   return (
@@ -121,7 +121,7 @@ export default function HarvestPage() {
             {loading ? <p className="text-sm text-brand-muted">A carregar...</p> : batches.length === 0 ? <p className="text-sm text-brand-muted">Sem lotes.</p> : (
               <div className="overflow-x-auto"><table className="min-w-full text-sm"><thead><tr className="border-b border-brand-line text-left text-xs uppercase tracking-wide text-brand-muted"><th className="py-2 pr-3">Lote</th><th className="py-2 pr-3">Parcela</th><th className="py-2 pr-3">Ciclo</th><th className="py-2 pr-3">Qtd</th><th className="py-2 pr-3">Estado</th></tr></thead><tbody>
                 {batches.map((b) => (
-                  <tr key={b.id} className={`border-b border-brand-line/70 cursor-pointer ${selectedBatchId===b.id?"bg-brand-surface":""}`} onClick={()=>setSelectedBatchId(b.id)}><td className="py-2 pr-3"><div className="font-medium text-brand-ink">{b.batch_code}</div><div className="text-xs text-brand-muted">{formatDate(b.harvest_date)}</div></td><td className="py-2 pr-3">{parcelName(b.parcel_id)}</td><td className="py-2 pr-3">{cycleName(b.crop_cycle_id)}</td><td className="py-2 pr-3">{b.quantity ?? "—"} {b.unit}</td><td className="py-2 pr-3"><div className="flex items-center gap-2"><Badge tone={b.status === "delivered" ? "green" : b.status === "planned" ? "gold" : "muted"}>{b.status}</Badge><select className="rounded border border-brand-line bg-white px-2 py-1 text-xs" value={b.status} onChange={(e)=>{e.stopPropagation(); setStatus(b.id, e.target.value);}} onClick={(e)=>e.stopPropagation()}><option value="planned">planned</option><option value="harvested">harvested</option><option value="in_transit">in_transit</option><option value="delivered">delivered</option><option value="cancelled">cancelled</option></select></div></td></tr>
+                  <tr key={b.id} className={`border-b border-brand-line/70 cursor-pointer ${selectedBatchId===b.id?"bg-brand-surface":""}`} onClick={()=>setSelectedBatchId(b.id)}><td className="py-2 pr-3"><div className="font-medium text-brand-ink">{b.batch_code}</div><div className="text-xs text-brand-muted">{formatDate(b.harvest_date)}</div></td><td className="py-2 pr-3">{parcelName(b.parcel_id)}</td><td className="py-2 pr-3">{cycleName(b.crop_cycle_id)}</td><td className="py-2 pr-3">{b.quantity ?? "-"} {b.unit}</td><td className="py-2 pr-3"><div className="flex items-center gap-2"><Badge tone={b.status === "delivered" ? "green" : b.status === "planned" ? "gold" : "muted"}>{b.status}</Badge><select className="rounded border border-brand-line bg-white px-2 py-1 text-xs" value={b.status} onChange={(e)=>{e.stopPropagation(); setStatus(b.id, e.target.value);}} onClick={(e)=>e.stopPropagation()}><option value="planned">planned</option><option value="harvested">harvested</option><option value="in_transit">in_transit</option><option value="delivered">delivered</option><option value="cancelled">cancelled</option></select></div></td></tr>
                 ))}
               </tbody></table></div>
             )}
@@ -150,7 +150,7 @@ export default function HarvestPage() {
           )}
           <div className="space-y-2">
             {events.length === 0 ? <p className="text-sm text-brand-muted">Sem eventos.</p> : events.map((ev)=>(
-              <div key={ev.id} className="rounded border border-brand-line p-3 text-sm"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><Badge tone="muted">{ev.event_type}</Badge><span className="text-brand-ink">{ev.location || "—"}</span></div><span className="text-xs text-brand-muted">{formatDate(ev.event_time)}</span></div>{ev.notes && <p className="mt-1 text-xs text-brand-muted">{ev.notes}</p>}</div>
+              <div key={ev.id} className="rounded border border-brand-line p-3 text-sm"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><Badge tone="muted">{ev.event_type}</Badge><span className="text-brand-ink">{ev.location || "-"}</span></div><span className="text-xs text-brand-muted">{formatDate(ev.event_time)}</span></div>{ev.notes && <p className="mt-1 text-xs text-brand-muted">{ev.notes}</p>}</div>
             ))}
           </div>
         </CardContent>
