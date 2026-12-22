@@ -148,8 +148,8 @@ export default function LandingPage() {
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 shadow-sm backdrop-blur" aria-label="TECAGRO — Início">
-            <TecagroLogo variant="dark" className="h-10 w-auto max-w-[210px]" />
+          <Link href="/" className="inline-flex items-center" aria-label="TECAGRO — Início">
+            <TecagroLogo variant="light" className="h-16 w-auto max-w-[320px] sm:h-20 sm:max-w-[380px] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]" />
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-white/80 lg:flex">
@@ -637,7 +637,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_0.9fr_1.1fr]">
             <div>
-              <TecagroLogo variant="light" className="h-11 w-auto max-w-[220px]" />
+              <TecagroLogo variant="light" className="h-14 w-auto max-w-[280px]" />
               <p className="mt-4 max-w-xs text-sm leading-relaxed">
                 Agricultura inteligente para um futuro melhor. Tecnologia integrada do solo ao
                 mercado.

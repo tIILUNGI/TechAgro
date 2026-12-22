@@ -79,8 +79,8 @@ export default function LoginPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-[#071d11]/90 via-[#0b2f1d]/80 to-[#123b2a]/65" />
 
           <div className="relative z-10">
-            <Link href="/" className="inline-flex items-center rounded-2xl bg-white/95 px-4 py-3 shadow-lg" aria-label="Ir para o site TECAGRO">
-              <TecagroLogo variant="dark" className="h-14 w-auto max-w-[280px]" />
+            <Link href="/" className="inline-flex items-center" aria-label="Ir para o site TECAGRO">
+              <TecagroLogo variant="light" className="h-16 w-auto max-w-[320px] drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]" />
             </Link>
           </div>
 
@@ -102,8 +102,8 @@ export default function LoginPage() {
           <div className="mx-auto w-full max-w-md">
             {/* Logo apenas em mobile (no desktop já aparece no painel esquerdo) */}
             <div className="mb-8 lg:hidden">
-              <Link href="/" className="inline-flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm border border-brand-line/60" aria-label="Ir para o site TECAGRO">
-                <TecagroLogo variant="dark" className="h-14 w-auto max-w-[260px]" />
+              <Link href="/" className="inline-flex items-center" aria-label="Ir para o site TECAGRO">
+                <TecagroLogo variant="dark" className="h-16 w-auto max-w-[300px]" />
               </Link>
             </div>
 
