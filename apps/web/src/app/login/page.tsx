@@ -1,16 +1,24 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { Sprout, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { api } from "@/lib/api";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { TecagroLogo } from "@/components/brand/logo";
 
 function slugify(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "").slice(0, 100);
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "")
+    .slice(0, 100);
 }
 
 export default function LoginPage() {
@@ -30,12 +38,20 @@ export default function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true); setError(null); setInfo(null);
+    setLoading(true);
+    setError(null);
+    setInfo(null);
     try {
       if (mode === "login") {
         await login(email.trim(), password);
       } else if (mode === "register") {
-        await register({ organization_name: orgName.trim(), organization_slug: (orgSlug || slugify(orgName)).trim(), full_name: fullName.trim(), email: email.trim(), password });
+        await register({
+          organization_name: orgName.trim(),
+          organization_slug: (orgSlug || slugify(orgName)).trim(),
+          full_name: fullName.trim(),
+          email: email.trim(),
+          password,
+        });
       } else if (mode === "forgot") {
         const res = await api.forgotPassword({ email: email.trim() });
         setInfo(res.dev_token ? `Token de reset (modo dev): ${res.dev_token}` : "Se a conta existir, o pedido foi registado.");
@@ -47,80 +63,171 @@ export default function LoginPage() {
         setMode("login");
         setPassword("");
       }
-    } catch (err) { setError(err instanceof Error ? err.message : "Falha."); }
-    finally { setLoading(false); }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Falha.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface px-4 py-10">
-      <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div className="space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-forest text-white"><Sprout size={22} /></div>
-            <div><p className="text-lg font-semibold tracking-wide text-brand-forest">TECAGRO</p><p className="text-sm text-brand-muted">Intelligent Agriculture Ecosystem</p></div>
+    <div className="min-h-screen bg-[#F4F6F1]">
+      <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
+        {/* Painel visual */}
+        <div className="relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between p-10 xl:p-14">
+          <img src="/images/hero-field.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#071d11]/90 via-[#0b2f1d]/80 to-[#123b2a]/65" />
+
+          <div className="relative z-10">
+            <Link href="/" className="inline-flex items-center rounded-2xl bg-white/95 px-4 py-3 shadow-lg" aria-label="Ir para o site TECAGRO">
+              <TecagroLogo variant="dark" className="h-14 w-auto max-w-[280px]" />
+            </Link>
           </div>
-          <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-brand-ink sm:text-4xl">Do solo ao mercado.<span className="block text-brand-green">Com inteligência.</span></h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-muted">Aceda à plataforma TECAGRO para gerir explorações, parcelas e operações agrícolas com uma base técnica segura e rastreável.</p>
+
+          <div className="relative z-10 max-w-lg">
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white xl:text-5xl">
+              Do solo ao mercado.
+              <span className="block text-[#B5E06B]">Com inteligência.</span>
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-white/75">
+              Aceda ao painel para gerir a sua operação agrícola com dados reais.
+            </p>
           </div>
+
+          <div className="relative z-10 text-sm text-white/45">© 2026 TECAGRO</div>
         </div>
 
-        <Card className="shadow-panel">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <CardTitle>{mode === "login" ? "Iniciar sessão" : mode === "register" ? "Criar conta e organização" : mode === "forgot" ? "Recuperar palavra-passe" : "Redefinir palavra-passe"}</CardTitle>
-                <CardDescription>{mode === "login" ? "Entre com o seu email e palavra-passe." : mode === "register" ? "Registe a primeira organização e o utilizador administrador." : mode === "forgot" ? "Informe o email para gerar token de reset (dev)." : "Use o token e defina nova palavra-passe."}</CardDescription>
-              </div>
-              <div className="rounded-lg bg-[#edf4ef] p-2 text-brand-green"><ShieldCheck size={18} /></div>
+        {/* Formulário */}
+        <div className="flex min-h-screen flex-col justify-center px-5 py-10 sm:px-10 lg:px-14 xl:px-20 bg-[#F4F6F1]">
+          <div className="mx-auto w-full max-w-md">
+            {/* Logo apenas em mobile (no desktop já aparece no painel esquerdo) */}
+            <div className="mb-8 lg:hidden">
+              <Link href="/" className="inline-flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm border border-brand-line/60" aria-label="Ir para o site TECAGRO">
+                <TecagroLogo variant="dark" className="h-14 w-auto max-w-[260px]" />
+              </Link>
             </div>
-          </CardHeader>
-          <CardContent>
-            {(mode === "login" || mode === "register") && (
-              <div className="mb-5 grid grid-cols-2 gap-2 rounded-lg bg-brand-surface p-1">
-                <button type="button" onClick={() => setMode("login")} className={`rounded-md px-3 py-2 text-sm font-medium ${mode === "login" ? "bg-white text-brand-ink shadow-sm" : "text-brand-muted"}`}>Entrar</button>
-                <button type="button" onClick={() => setMode("register")} className={`rounded-md px-3 py-2 text-sm font-medium ${mode === "register" ? "bg-white text-brand-ink shadow-sm" : "text-brand-muted"}`}>Registar</button>
-              </div>
-            )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {mode === "register" && (
-                <>
-                  <div className="space-y-2"><Label htmlFor="orgName">Nome da organização</Label><Input id="orgName" value={orgName} onChange={(e) => { setOrgName(e.target.value); if (!orgSlug) setOrgSlug(slugify(e.target.value)); }} required /></div>
-                  <div className="space-y-2"><Label htmlFor="orgSlug">Slug da organização</Label><Input id="orgSlug" value={orgSlug} onChange={(e) => setOrgSlug(slugify(e.target.value))} required /></div>
-                  <div className="space-y-2"><Label htmlFor="fullName">Nome completo</Label><Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required /></div>
-                </>
-              )}
+            <Card className="border-brand-line/80 shadow-[0_10px_35px_rgba(18,59,42,0.08)]">
+              <CardHeader className="space-y-2 pb-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <CardTitle className="text-2xl text-brand-ink">
+                      {mode === "login" ? "Iniciar sessão" : mode === "register" ? "Criar conta" : mode === "forgot" ? "Recuperar palavra-passe" : "Nova palavra-passe"}
+                    </CardTitle>
+                    <CardDescription className="mt-1.5">
+                      {mode === "login"
+                        ? "Aceda ao seu painel TECAGRO."
+                        : mode === "register"
+                        ? "Crie a sua organização e conta de administrador."
+                        : mode === "forgot"
+                        ? "Informe o seu email para recuperar o acesso."
+                        : "Defina a nova palavra-passe."}
+                    </CardDescription>
+                  </div>
+                  <div className="rounded-xl bg-[#edf4ef] p-2.5 text-brand-green">
+                    <ShieldCheck size={20} />
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {(mode === "login" || mode === "register") && (
+                  <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-brand-surface p-1">
+                    <button
+                      type="button"
+                      onClick={() => { setMode("login"); setError(null); setInfo(null); }}
+                      className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${mode === "login" ? "bg-white text-brand-ink shadow-sm" : "text-brand-muted hover:text-brand-ink"}`}
+                    >
+                      Entrar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMode("register"); setError(null); setInfo(null); }}
+                      className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${mode === "register" ? "bg-white text-brand-ink shadow-sm" : "text-brand-muted hover:text-brand-ink"}`}
+                    >
+                      Registar
+                    </button>
+                  </div>
+                )}
 
-              {(mode === "login" || mode === "register" || mode === "forgot") && (
-                <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
-              )}
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {mode === "register" && (
+                    <>
+                      <div className="space-y-2">
+                        <Label htmlFor="orgName">Nome da organização</Label>
+                        <Input id="orgName" value={orgName} onChange={(e) => { setOrgName(e.target.value); if (!orgSlug) setOrgSlug(slugify(e.target.value)); }} placeholder="Ex.: Fazenda Esperança" required />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="orgSlug">Identificador (slug)</Label>
+                        <Input id="orgSlug" value={orgSlug} onChange={(e) => setOrgSlug(slugify(e.target.value))} placeholder="ex.: fazenda-esperanca" required />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="fullName">Nome completo</Label>
+                        <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="O seu nome" required />
+                      </div>
+                    </>
+                  )}
 
-              {(mode === "login" || mode === "register") && (
-                <div className="space-y-2"><Label htmlFor="password">Palavra-passe</Label><Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
-              )}
+                  {(mode === "login" || mode === "register" || mode === "forgot") && (
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@empresa.ao" required />
+                    </div>
+                  )}
 
-              {mode === "reset" && (
-                <>
-                  <div className="space-y-2"><Label htmlFor="token">Token de reset</Label><Input id="token" value={resetToken} onChange={(e) => setResetToken(e.target.value)} required /></div>
-                  <div className="space-y-2"><Label htmlFor="newPassword">Nova palavra-passe</Label><Input id="newPassword" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required /></div>
-                </>
-              )}
+                  {(mode === "login" || mode === "register") && (
+                    <div className="space-y-2">
+                      <Label htmlFor="password">Palavra-passe</Label>
+                      <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
+                    </div>
+                  )}
 
-              {error && <p className="text-sm text-[#a14538]">{error}</p>}
-              {info && <p className="text-xs text-brand-muted break-all">{info}</p>}
+                  {mode === "reset" && (
+                    <>
+                      <div className="space-y-2">
+                        <Label htmlFor="token">Token de recuperação</Label>
+                        <Input id="token" value={resetToken} onChange={(e) => setResetToken(e.target.value)} required />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="newPassword">Nova palavra-passe</Label>
+                        <Input id="newPassword" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                      </div>
+                    </>
+                  )}
 
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "A processar..." : mode === "login" ? "Entrar" : mode === "register" ? "Criar conta" : mode === "forgot" ? "Gerar token de reset" : "Redefinir palavra-passe"}
-              </Button>
-            </form>
+                  {error && <p className="rounded-lg border border-[#f0d6d2] bg-[#fbefed] px-3 py-2 text-sm text-[#a14538]">{error}</p>}
+                  {info && <p className="rounded-lg border border-brand-line bg-brand-surface px-3 py-2 text-xs text-brand-muted break-all">{info}</p>}
 
-            <div className="mt-4 flex flex-wrap gap-3 text-xs">
-              {mode === "login" && <button type="button" className="text-brand-green hover:underline" onClick={() => { setMode("forgot"); setError(null); setInfo(null); }}>Esqueci a palavra-passe</button>}
-              {(mode === "forgot" || mode === "reset") && <button type="button" className="text-brand-green hover:underline" onClick={() => { setMode("login"); setError(null); }}>Voltar ao login</button>}
-            </div>
-          </CardContent>
-        </Card>
+                  <Button type="submit" className="w-full h-11 text-sm font-semibold" disabled={loading}>
+                    {loading
+                      ? "A processar..."
+                      : mode === "login"
+                      ? "Entrar no painel"
+                      : mode === "register"
+                      ? "Criar conta"
+                      : mode === "forgot"
+                      ? "Continuar"
+                      : "Redefinir palavra-passe"}
+                  </Button>
+                </form>
+
+                {mode === "login" && (
+                  <div className="mt-5">
+                    <button type="button" className="text-sm text-brand-green hover:underline" onClick={() => { setMode("forgot"); setError(null); setInfo(null); }}>
+                      Esqueci a palavra-passe
+                    </button>
+                  </div>
+                )}
+                {(mode === "forgot" || mode === "reset") && (
+                  <div className="mt-5">
+                    <button type="button" className="text-sm text-brand-green hover:underline" onClick={() => { setMode("login"); setError(null); }}>
+                      Voltar ao início de sessão
+                    </button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

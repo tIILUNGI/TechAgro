@@ -1,19 +1,21 @@
 "use client";
 
-import { Bell, LogOut } from "lucide-react";
+import { Bell, LogOut, Search } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth/auth-provider";
 
 const titles: Record<string, { title: string; subtitle: string }> = {
-  "/": { title: "Visão geral", subtitle: "Acompanhe o estado operacional do ecossistema TECAGRO." },
+  "/dashboard": { title: "Visão geral", subtitle: "Acompanhe o estado operacional do ecossistema TECAGRO." },
   "/farms": { title: "Explorações agrícolas", subtitle: "Registe e consulte explorações e parcelas ligadas ao backend." },
-  "/users": { title: "Utilizadores", subtitle: "Gestão de acessos e roles da organização." },
+  "/users": { title: "Utilizadores", subtitle: "Gestão de acessos e perfis da organização." },
   "/account": { title: "Conta", subtitle: "Segurança da conta e registos de auditoria." },
-  "/satellite": { title: "Monitorização satélite", subtitle: "Base preparada para observações NDVI, NDMI e EVI." },
-  "/vision": { title: "Scanner de visão computacional", subtitle: "Base preparada para inferência de maturação e qualidade." },
-  "/harvest": { title: "Gestão de colheita", subtitle: "Base preparada para planeamento e registo de colheitas." },
-  "/postharvest": { title: "Pós-colheita", subtitle: "Base preparada para qualidade, lotes e armazenamento." },
-  "/intelligence": { title: "Centro de inteligência", subtitle: "Base preparada para recomendações e risco agrícola." },
+  "/satellite": { title: "Monitorização satélite", subtitle: "Observações NDVI, NDMI, EVI e dados climáticos por parcela." },
+  "/vision": { title: "Scanner de visão computacional", subtitle: "Análises de imagem com modelo experimental transparente." },
+  "/harvest": { title: "Gestão de colheita", subtitle: "Planeamento e registo de colheitas por lote." },
+  "/postharvest": { title: "Pós-colheita", subtitle: "Qualidade, lotes e armazenamento pós-colheita." },
+  "/market": { title: "Mercado & Stock", subtitle: "Stock, listagens e encomendas ligadas à produção." },
+  "/intelligence": { title: "Centro de inteligência", subtitle: "Alertas e recomendações baseados em regras transparentes." },
 };
 
 function initials(name?: string) {
@@ -28,41 +30,41 @@ export function Header() {
   const meta = titles[pathname] || { title: "TECAGRO", subtitle: "Plataforma de inteligência agrícola." };
 
   return (
-    <header className="sticky top-0 z-20 border-b border-brand-line bg-[#fbfcfa]/90 backdrop-blur">
-      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 border-b border-white/10 bg-[#081a11]/55 backdrop-blur-xl">
+      <div className="flex h-20 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-semibold text-brand-ink">{meta.title}</h1>
-          <p className="hidden truncate text-sm text-brand-muted sm:block">{meta.subtitle}</p>
+          <p className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-[#A5D66F]/80 sm:block">TECAGRO</p>
+          <h1 className="truncate text-lg font-semibold text-white">{meta.title}</h1>
+          <p className="hidden truncate text-sm text-white/50 md:block">{meta.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2 rounded-lg border border-brand-line bg-white px-3 py-2">
-            <span className="h-2 w-2 rounded-full bg-brand-green" />
-            <span className="text-xs text-brand-muted">Sessão</span>
-            <span className="text-xs font-medium text-brand-ink">{user?.role || "—"}</span>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="hidden xl:flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/40">
+            <Search size={16} />
+            <span>Pesquisar na plataforma</span>
           </div>
 
-          <button
-            type="button"
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-line bg-white text-brand-muted hover:text-brand-ink"
+          <Link
+            href="/intelligence"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white"
             aria-label="Notificações"
-            title="Notificações (sem eventos configurados)"
+            title="Ver alertas e notificações"
           >
             <Bell size={18} />
-          </button>
+          </Link>
 
-          <div className="flex items-center gap-3 rounded-lg border border-brand-line bg-white px-2.5 py-1.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e7efe9] text-xs font-semibold text-brand-forest">
+          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A5D66F]/20 text-xs font-semibold text-[#CFEA9A] ring-1 ring-[#A5D66F]/30">
               {initials(user?.full_name)}
             </div>
             <div className="hidden text-left sm:block">
-              <div className="text-sm font-medium text-brand-ink leading-tight">{user?.full_name || "Utilizador"}</div>
-              <div className="text-[11px] text-brand-muted leading-tight">{user?.email || "—"}</div>
+              <div className="max-w-[160px] truncate text-sm font-medium leading-tight text-white">{user?.full_name || "Utilizador"}</div>
+              <div className="max-w-[160px] truncate text-[11px] leading-tight text-white/45">{user?.role || "—"}</div>
             </div>
             <button
               type="button"
               onClick={() => logout()}
-              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-brand-muted hover:bg-[#f6f8f5] hover:text-brand-ink"
+              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-white/55 hover:bg-white/10 hover:text-white"
               title="Terminar sessão"
               aria-label="Terminar sessão"
             >

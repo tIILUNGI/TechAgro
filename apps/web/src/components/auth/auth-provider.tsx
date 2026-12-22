@@ -21,7 +21,8 @@ type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-const PUBLIC_PATHS = ["/login"];
+/** Rotas acessíveis sem sessão iniciada. */
+export const PUBLIC_PATHS = ["/", "/login"];
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -56,14 +57,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (loading) return;
     const isPublic = PUBLIC_PATHS.includes(pathname);
     if (!user && !isPublic) router.replace("/login");
-    if (user && isPublic) router.replace("/");
+    if (user && pathname === "/login") router.replace("/dashboard");
   }, [user, loading, pathname, router]);
 
   async function login(email: string, password: string) {
     const res = await api.login({ email, password });
     setStoredToken(res.access_token);
     setUser(res.user);
-    router.push("/");
+    router.push("/dashboard");
   }
 
   async function register(payload: {
@@ -76,7 +77,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const res = await api.register(payload);
     setStoredToken(res.access_token);
     setUser(res.user);
-    router.push("/");
+    router.push("/dashboard");
   }
 
   async function logout() {

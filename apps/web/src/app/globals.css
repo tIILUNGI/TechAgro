@@ -7,6 +7,11 @@
   --foreground: #26332B;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
 html,
 body {
   height: 100%;
@@ -16,6 +21,7 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-feature-settings: "ss01" on, "cv01" on;
+  overflow-x: hidden;
 }
 
 * {
@@ -30,4 +36,84 @@ body {
 
 .maplibregl-map {
   font: inherit;
+}
+
+/* Landing page */
+.landing-hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(6, 26, 16, 0.94) 0%, rgba(8, 34, 21, 0.82) 36%, rgba(8, 30, 19, 0.45) 68%, rgba(8, 26, 17, 0.35) 100%),
+    linear-gradient(180deg, rgba(5, 22, 13, 0.55) 0%, rgba(5, 22, 13, 0) 28%, rgba(5, 22, 13, 0.55) 100%);
+}
+
+.landing-diagonal {
+  background:
+    radial-gradient(1200px 500px at 85% 0%, rgba(165, 214, 111, 0.14), transparent 60%),
+    linear-gradient(135deg, #081f13 0%, #0f3622 55%, #16482c 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(46, 125, 50, 0.28) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* Dashboard dark glass */
+.dash-bg-overlay {
+  background:
+    radial-gradient(900px 500px at 70% 0%, rgba(165, 214, 111, 0.10), transparent 60%),
+    linear-gradient(180deg, rgba(5, 20, 12, 0.72) 0%, rgba(6, 24, 15, 0.86) 45%, rgba(5, 19, 12, 0.95) 100%);
+}
+
+.dash-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(13, 38, 24, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.dash-card-soft {
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.thin-scrollbar-dark::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scrollbar-dark::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
 }

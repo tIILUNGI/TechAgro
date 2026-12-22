@@ -13,6 +13,7 @@ const config: Config = {
           forest: "#123B2A",
           green: "#2F7D4A",
           gold: "#D4A84B",
+          lime: "#A5D66F",
           surface: "#F4F6F1",
           ink: "#26332B",
           muted: "#6B7C72",

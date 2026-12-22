@@ -2,55 +2,57 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/auth-provider";
+import { TecagroLogo } from "@/components/brand/logo";
 
 export function MobileNav() {
   const pathname = usePathname();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   const items = [
-    { href: "/", label: "Visão geral", roles: null as string[] | null },
-    { href: "/farms", label: "Explorações", roles: null },
-    { href: "/satellite", label: "Satélite", roles: null },
-    { href: "/vision", label: "Scanner CV", roles: null },
-    { href: "/harvest", label: "Colheita", roles: null },
-    { href: "/postharvest", label: "Pós-colheita", roles: null },
-    { href: "/intelligence", label: "Inteligência", roles: null },
+    { href: "/dashboard", label: "Visão geral", roles: null as string[] | null },
+    { href: "/farms", label: "Explorações", roles: null as string[] | null },
+    { href: "/satellite", label: "Satélite", roles: null as string[] | null },
+    { href: "/vision", label: "Scanner CV", roles: null as string[] | null },
+    { href: "/harvest", label: "Colheita", roles: null as string[] | null },
+    { href: "/postharvest", label: "Pós-colheita", roles: null as string[] | null },
+    { href: "/market", label: "Mercado", roles: null as string[] | null },
+    { href: "/intelligence", label: "Inteligência", roles: null as string[] | null },
     { href: "/users", label: "Utilizadores", roles: ["org_admin", "admin", "super_admin"] },
     { href: "/account", label: "Conta", roles: null as string[] | null },
   ].filter((item) => !item.roles || item.roles.includes(user?.role || ""));
 
   return (
-    <div className="lg:hidden border-b border-brand-line bg-white">
+    <div className="lg:hidden border-b border-white/10 bg-[#081a11]/80 backdrop-blur-xl">
       <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-forest text-white text-xs font-bold">T</div>
-          <span className="text-sm font-semibold text-brand-forest">TECAGRO</span>
-        </div>
+        <Link href="/dashboard" className="flex items-center" aria-label="TECAGRO">
+          <TecagroLogo variant="light" className="h-9 w-auto" />
+        </Link>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-md border border-brand-line px-3 py-2 text-sm text-brand-ink"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
         >
-          {open ? "Fechar" : "Menu"}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
       {open && (
-        <nav className="grid grid-cols-2 gap-1 border-t border-brand-line p-3">
+        <nav className="grid grid-cols-2 gap-1 border-t border-white/10 p-3">
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               className={cn(
-                "rounded-md px-3 py-2 text-sm",
-                isActive(item.href) ? "bg-[#edf4ef] text-brand-forest font-medium" : "text-brand-muted hover:bg-brand-surface"
+                "rounded-xl px-3 py-2.5 text-sm",
+                isActive(item.href) ? "bg-[#A5D66F] text-[#0b2417] font-medium" : "text-white/70 hover:bg-white/5 hover:text-white"
               )}
             >
               {item.label}
