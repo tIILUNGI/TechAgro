@@ -88,7 +88,7 @@ export default function UsersPage() {
       await api.updateUser(u.id, { is_active: !u.is_active });
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha ao actualizar utilizador.");
+      setError(err instanceof Error ? err.message : "Falha ao atualizar utilizador.");
     }
   }
 
@@ -97,7 +97,7 @@ export default function UsersPage() {
       await api.updateUser(u.id, { role });
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha ao actualizar role.");
+      setError(err instanceof Error ? err.message : "Falha ao atualizar role.");
     }
   }
 
@@ -125,7 +125,7 @@ export default function UsersPage() {
         </div>
         <Button variant="secondary" onClick={load} disabled={loading}>
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
-          Actualizar
+          Atualizar
         </Button>
       </div>
 

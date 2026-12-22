@@ -54,7 +54,7 @@ export default function AccountPage() {
       await api.changePassword({ current_password: currentPassword, new_password: newPassword });
       setCurrentPassword("");
       setNewPassword("");
-      setPwSuccess("Palavra-passe actualizada com sucesso.");
+      setPwSuccess("Palavra-passe atualizada com sucesso.");
       await loadLogs();
     } catch (err) {
       setPwError(err instanceof Error ? err.message : "Falha ao alterar palavra-passe.");
@@ -75,12 +75,12 @@ export default function AccountPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><KeyRound size={18} className="text-brand-green" />Alterar palavra-passe</CardTitle>
-            <CardDescription>Actualize a sua palavra-passe de acesso.</CardDescription>
+            <CardDescription>Atualize a sua palavra-passe de acesso.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleChangePassword} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="current">Palavra-passe actual</Label>
+                <Label htmlFor="current">Palavra-passe atual</Label>
                 <Input id="current" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
               </div>
               <div className="space-y-2">
@@ -89,7 +89,7 @@ export default function AccountPage() {
               </div>
               {pwError && <p className="text-sm text-[#a14538]">{pwError}</p>}
               {pwSuccess && <p className="text-sm text-brand-green">{pwSuccess}</p>}
-              <Button type="submit" disabled={saving}>{saving ? "A guardar..." : "Actualizar palavra-passe"}</Button>
+              <Button type="submit" disabled={saving}>{saving ? "A guardar..." : "Atualizar palavra-passe"}</Button>
             </form>
           </CardContent>
         </Card>
@@ -100,7 +100,7 @@ export default function AccountPage() {
               <CardTitle className="flex items-center gap-2"><Shield size={18} className="text-brand-green" />Auditoria</CardTitle>
               <CardDescription>Eventos registados pela API (visível para administradores).</CardDescription>
             </div>
-            {isAdmin && <Button variant="secondary" size="sm" onClick={loadLogs} disabled={logsLoading}><RefreshCw size={14} className={logsLoading ? "animate-spin" : ""} />Actualizar</Button>}
+            {isAdmin && <Button variant="secondary" size="sm" onClick={loadLogs} disabled={logsLoading}><RefreshCw size={14} className={logsLoading ? "animate-spin" : ""} />Atualizar</Button>}
           </CardHeader>
           <CardContent>
             {!isAdmin ? (

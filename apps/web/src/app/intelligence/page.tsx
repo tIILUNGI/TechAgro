@@ -52,7 +52,7 @@ export default function IntelligencePage() {
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => exportCsv('/reports/harvest-batches.csv')}><Download size={16}/>Harvest CSV</Button>
           <Button variant="secondary" onClick={() => exportCsv('/reports/postharvest-lots.csv')}><Download size={16}/>Post-harvest CSV</Button>
-          <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+          <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
         </div>
       </div>
 

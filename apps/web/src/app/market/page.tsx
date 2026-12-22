@@ -72,7 +72,7 @@ export default function MarketPage() {
           <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Stock, listagens e encomendas</h2>
           <p className="mt-1 text-sm text-brand-muted">Gestão comercial básica integrada com pós-colheita/stock.</p>
         </div>
-        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>
       {error && <div className="flex items-center gap-2 rounded-lg border border-[#f0d6d2] bg-[#fbefed] px-4 py-3 text-sm text-[#8f3d33]"><AlertCircle size={16} />{error}</div>}
       {msg && <div className="rounded-lg border border-brand-line bg-white px-4 py-3 text-sm text-brand-muted">{msg}</div>}

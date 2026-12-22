@@ -66,7 +66,7 @@ export default function OverviewPage() {
         </div>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={load} disabled={loading}>
-            {loading ? "A actualizar..." : "Actualizar"}
+            {loading ? "A atualizar..." : "Atualizar"}
           </Button>
           <Link href="/farms">
             <Button>

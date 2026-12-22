@@ -24,9 +24,8 @@ const navItems = [
   { href: "/satellite", label: "Monitorização satélite", icon: Satellite, roles: null as string[] | null },
   { href: "/vision", label: "Scanner visão computacional", icon: ScanEye, roles: null as string[] | null },
   { href: "/harvest", label: "Colheita", icon: Tractor, roles: null as string[] | null },
-  { href: "/postharvest", label: "Pós-colheita", icon: PackageCheck, roles: null as string[] | null },  { href: "/postharvest", label: "Pós-colheita", icon: PackageCheck, roles: null as string[] | null },
+  { href: "/postharvest", label: "Pós-colheita", icon: PackageCheck, roles: null as string[] | null },
   { href: "/market", label: "Mercado & Stock", icon: ShoppingBasket, roles: null as string[] | null },
-
   { href: "/intelligence", label: "Centro de inteligência", icon: BrainCircuit, roles: null as string[] | null },
   { href: "/users", label: "Utilizadores", icon: Users, roles: ["org_admin", "admin", "super_admin"] },
   { href: "/account", label: "Conta", icon: Settings, roles: null as string[] | null },
@@ -39,8 +38,8 @@ export function Sidebar() {
   const visibleItems = navItems.filter((item) => !item.roles || item.roles.includes(user?.role || ""));
 
   return (
-    <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:border-r lg:border-brand-line lg:bg-white">
-      <div className="flex h-16 items-center gap-3 border-b border-brand-line px-6">
+    <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:border-r lg:border-brand-line lg:bg-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
+      <div className="flex h-16 items-center gap-3 border-b border-brand-line px-6 shrink-0">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-forest text-white">
           <Sprout size={18} />
         </div>
@@ -50,7 +49,7 @@ export function Sidebar() {
         </div>
       </div>
 
-      <div className="px-4 py-5">
+      <div className="px-4 py-5 flex-1">
         <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-muted">
           Plataforma
         </p>
@@ -80,11 +79,11 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="mt-auto border-t border-brand-line px-6 py-4">
+      <div className="mt-auto border-t border-brand-line px-6 py-4 shrink-0">
         <div className="rounded-lg bg-brand-surface p-4">
-          <p className="text-xs font-medium text-brand-forest">Fundação técnica</p>
+          <p className="text-xs font-medium text-brand-forest">Base técnica</p>
           <p className="mt-1 text-xs leading-relaxed text-brand-muted">
-            Auth, RBAC básico e gestão de utilizadores activos na base técnica.
+            Plataforma integrada com autenticação, RBAC, auditoria e módulos operacionais.
           </p>
         </div>
       </div>

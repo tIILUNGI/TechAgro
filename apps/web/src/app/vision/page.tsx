@@ -57,9 +57,9 @@ export default function VisionPage() {
         <div>
           <p className="text-sm font-medium text-brand-green">Visão computacional (Fase 5)</p>
           <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Scanner de imagem (pipeline real)</h2>
-          <p className="mt-1 text-sm text-brand-muted">Upload + validação + inferência + persistência. Modelo actual: <strong>baseline experimental</strong> (heurística de cor), <strong>não validado cientificamente</strong>.</p>
+          <p className="mt-1 text-sm text-brand-muted">Upload + validação + inferência + persistência. Modelo atual: <strong>baseline experimental</strong> (heurística de cor), <strong>não validado cientificamente</strong>.</p>
         </div>
-        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>
 
       {error && <div className="flex items-center gap-2 rounded-lg border border-[#f0d6d2] bg-[#fbefed] px-4 py-3 text-sm text-[#8f3d33]"><AlertCircle size={16} />{error}</div>}

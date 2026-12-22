@@ -179,11 +179,11 @@ export default function FarmsPage() {
         area_ha: parcelEdit.area_ha ? Number(parcelEdit.area_ha) : undefined,
         geometry: parcelEdit.geometryObj, // null clears geometry
       });
-      setParcelEditMsg("Parcela actualizada.");
+      setParcelEditMsg("Parcela atualizada.");
       setEditingParcelId(null);
       await loadAll();
     } catch (err) {
-      setParcelEditMsg(err instanceof Error ? err.message : "Falha ao actualizar parcela.");
+      setParcelEditMsg(err instanceof Error ? err.message : "Falha ao atualizar parcela.");
     } finally { setParcelEditSaving(false); }
   }
 
@@ -192,7 +192,7 @@ export default function FarmsPage() {
       await api.updateCropCycle(id, { status });
       await loadAll();
     } catch (err) {
-      setCycleError(err instanceof Error ? err.message : "Falha ao actualizar ciclo.");
+      setCycleError(err instanceof Error ? err.message : "Falha ao atualizar ciclo.");
     }
   }
 
@@ -227,7 +227,7 @@ export default function FarmsPage() {
   }
 
   async function markActivityDone(id: string) {
-    try { await api.updateFieldActivity(id, { status: "done" }); await loadAll(); } catch (err) { setActMsg(err instanceof Error ? err.message : "Falha ao actualizar actividade."); }
+    try { await api.updateFieldActivity(id, { status: "done" }); await loadAll(); } catch (err) { setActMsg(err instanceof Error ? err.message : "Falha ao atualizar actividade."); }
   }
 
   const selectedFarm = farms.find((f) => f.id === parcelForm.farm_id) || null;
@@ -244,7 +244,7 @@ export default function FarmsPage() {
             {activeOrg ? <span className="text-brand-ink"> Organização: <span className="font-medium">{activeOrg.name}</span>.</span> : null}
           </p>
         </div>
-        <Button variant="secondary" onClick={loadAll} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+        <Button variant="secondary" onClick={loadAll} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>
 
       {error && (

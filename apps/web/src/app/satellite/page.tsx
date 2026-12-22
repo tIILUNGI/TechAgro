@@ -95,7 +95,7 @@ export default function SatellitePage() {
           <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Satélite e clima</h2>
           <p className="mt-1 text-sm text-brand-muted">Registos reais na BD. Índices NDVI/NDMI/EVI calculados quando bandas são fornecidas. NASA POWER: importação real por centróide da parcela. Sentinel/HLS: conector live pendente de credenciais/pipeline (dados sample/manual suportados e rotulados).</p>
         </div>
-        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>
       {error && <div className="flex items-center gap-2 rounded-lg border border-[#f0d6d2] bg-[#fbefed] px-4 py-3 text-sm text-[#8f3d33]"><AlertCircle size={16} />{error}</div>}
       {msg && <div className="rounded-lg border border-brand-line bg-white px-4 py-3 text-sm text-brand-muted">{msg}</div>}

@@ -61,7 +61,7 @@ export default function HarvestPage() {
   }
 
   async function setStatus(id: string, status: string) {
-    try { await api.updateHarvestBatch(id, { status }); await load(); } catch (e) { setMsg(e instanceof Error ? e.message : "Erro ao actualizar."); }
+    try { await api.updateHarvestBatch(id, { status }); await load(); } catch (e) { setMsg(e instanceof Error ? e.message : "Erro ao atualizar."); }
   }
 
   async function addEvent(e: React.FormEvent) {
@@ -90,7 +90,7 @@ export default function HarvestPage() {
           <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Lotes de colheita</h2>
           <p className="mt-1 text-sm text-brand-muted">Registo real de lotes, estados e eventos de rastreabilidade.</p>
         </div>
-        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Actualizar</Button>
+        <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>
       {error && <div className="flex items-center gap-2 rounded-lg border border-[#f0d6d2] bg-[#fbefed] px-4 py-3 text-sm text-[#8f3d33]"><AlertCircle size={16} />{error}</div>}
       {msg && <div className="rounded-lg border border-brand-line bg-white px-4 py-3 text-sm text-brand-muted">{msg}</div>}
