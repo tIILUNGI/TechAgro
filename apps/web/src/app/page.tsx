@@ -225,7 +225,7 @@ export default function LandingPage() {
             </h1>
             <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
               Soluções tecnológicas integradas para aumentar a produtividade, a sustentabilidade e a
-              rentabilidade da sua exploração - do solo ao mercado.
+              rentabilidade da sua exploração, do solo ao mercado.
             </p>
             <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -602,7 +602,7 @@ export default function LandingPage() {
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
                   Crie a sua organização, registe as suas parcelas e comece a acompanhar os seus
-                  campos com dados reais - num único painel.
+                  campos com dados reais, num único painel.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link
