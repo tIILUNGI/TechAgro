@@ -34,10 +34,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#071a10]">
+    <div className="app-dark relative min-h-screen bg-[#04120b]">
       <div className="pointer-events-none fixed inset-0">
-        <img src="/images/aerial-farm.jpg" alt="" className="h-full w-full object-cover opacity-[0.18]" />
-        <div className="absolute inset-0 dash-bg-overlay" />
+        <img src="/images/hero-field.jpg" alt="" className="h-full w-full object-cover opacity-80" />
+        <div className="absolute inset-0 app-bg-overlay" />
       </div>
       <div className="relative z-10">
         <MobileNav />
@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Sidebar />
           <div className="flex min-w-0 flex-1 flex-col">
             <Header />
-            <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+            <main className="flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-7">{children}</main>
           </div>
         </div>
       </div>

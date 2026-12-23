@@ -62,10 +62,10 @@ def analyze_image(image_path: str, task: str) -> VisionResult:
     }
 
     limitations = (
-        "Baseline experimental heuristic (color statistics only). "
-        "Not a validated agronomic model. Do not use for production decisions. "
-        "Results may be wrong for lighting/background/crop variations. "
-        "Visual maturity does not confirm internal maturity/sugar/taste."
+        "Heurística experimental de base (apenas estatística de cor). "
+        "Não é um modelo agronómico validado. Não usar para decisões de produção. "
+        "Os resultados podem estar errados consoante a luz, o fundo ou a cultura. "
+        "A maturação visual não confirma maturação interna, açúcar ou sabor."
     )
 
     task = (task or "").lower().strip()
@@ -83,7 +83,7 @@ def analyze_image(image_path: str, task: str) -> VisionResult:
         else:
             label = "inconclusive"
             confidence = 0.35
-        explanation = "Heuristic based on mean color/HSV statistics (green/yellow/red dominance)."
+        explanation = "Heurística baseada na cor média e em estatística HSV (domínio de verde, amarelo ou vermelho)."
     elif task == "quality":
         # crude: dark/brownish or low saturation/brightness may indicate defect
         if brightness < 0.25:
@@ -98,7 +98,7 @@ def analyze_image(image_path: str, task: str) -> VisionResult:
         else:
             label = "inconclusive"
             confidence = 0.35
-        explanation = "Heuristic based on brightness/saturation/color dominance; not defect-specific."
+        explanation = "Heurística baseada no brilho, saturação e cor dominante; não é específica de defeitos."
     elif task == "crop_health":
         if greenness > 0.04:
             label = "likely_healthy_green"
@@ -112,15 +112,15 @@ def analyze_image(image_path: str, task: str) -> VisionResult:
         else:
             label = "inconclusive"
             confidence = 0.35
-        explanation = "Heuristic based on greenness/yellowing; not a plant disease diagnosis."
+        explanation = "Heurística baseada no verde e no amarelecimento; não é um diagnóstico de doenças."
     else:
         label = "unsupported_task"
         confidence = 0.0
-        explanation = "Unsupported task. Supported: maturity, quality, crop_health."
+        explanation = "Tarefa não suportada. Tarefas disponíveis: maturity, quality, crop_health."
 
     is_inconclusive = confidence < 0.5 or label.startswith("inconclusive") or label.startswith("unsupported")
     if is_inconclusive and not label.startswith("unsupported"):
-        explanation += " Result is inconclusive — recomenda-se inspeção humana."
+        explanation += " Result is inconclusive - recomenda-se inspeção humana."
 
     return VisionResult(
         label=label,

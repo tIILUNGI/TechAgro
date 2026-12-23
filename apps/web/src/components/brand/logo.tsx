@@ -7,18 +7,20 @@ type LogoProps = {
 };
 
 /**
- * Logótipo real TECAGRO (fornecido pelo utilizador).
- * Usa o ficheiro de imagem original em /public/images/tecagro-logo-source.png.
+ * Logótipo real TECAGRO (fornecido pelo utilizador), com as margens
+ * transparentes removidas para ficar maior e mais legível em qualquer fundo.
+ * Ficheiro original: /images/tecagro-logo-source.png
+ * Versão recortada: /images/tecagro-logo-trim.png
  */
-export function TecagroLogo({ variant = "dark", className, markOnly = false }: LogoProps) {
+export function TecagroLogo({ variant = "dark", className }: LogoProps) {
   return (
     <img
-      src="/images/tecagro-logo-source.png"
+      src="/images/tecagro-logo-trim.png"
       alt="TECAGRO"
       className={className}
       style={{
         objectFit: "contain",
-        filter: variant === "light" ? "drop-shadow(0 1px 10px rgba(0,0,0,0.25))" : "none",
+        filter: variant === "light" ? "brightness(1.25) saturate(1.15) drop-shadow(0 2px 10px rgba(0,0,0,0.5))" : "none",
       }}
       draggable={false}
     />
@@ -26,5 +28,13 @@ export function TecagroLogo({ variant = "dark", className, markOnly = false }: L
 }
 
 export function TecagroMark({ className }: { className?: string }) {
-  return <TecagroLogo markOnly className={className} />;
+  return (
+    <img
+      src="/images/tecagro-logo-trim.png"
+      alt="TECAGRO"
+      className={className}
+      style={{ objectFit: "contain" }}
+      draggable={false}
+    />
+  );
 }

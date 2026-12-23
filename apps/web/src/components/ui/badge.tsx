@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 type Tone = "green" | "gold" | "muted" | "danger";
 
 const tones: Record<Tone, string> = {
-  green: "bg-[#e7f1ea] text-[#1f5f3a] border-[#cfe2d6]",
-  gold: "bg-[#fbf4df] text-[#8a6718] border-[#efe2b2]",
-  muted: "bg-[#f3f5f2] text-[#5f6f66] border-[#dfe7e1]",
-  danger: "bg-[#fbefed] text-[#a14538] border-[#f0d6d2]",
+  green: "bg-[#A5D66F]/15 text-[#CFEA9A] border-[#A5D66F]/25",
+  gold: "bg-amber-400/15 text-amber-200 border-amber-300/25",
+  muted: "bg-white/[0.06] text-white/65 border-white/10",
+  danger: "bg-red-500/15 text-red-200 border-red-400/25",
 };
 
 export function Badge({
@@ -21,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium",
+        "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium",
         tones[tone],
         className
       )}

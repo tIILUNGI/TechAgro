@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #F4F6F1;
-  --foreground: #26332B;
+  --background: #071a10;
+  --foreground: #f2f7f0;
 }
 
 html {
@@ -25,7 +25,7 @@ body {
 }
 
 * {
-  border-color: #DCE5DD;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 @layer base {
@@ -88,32 +88,144 @@ body {
   animation: floatSlow 5s ease-in-out infinite;
 }
 
-/* Dashboard dark glass */
-.dash-bg-overlay {
+/* App shell: background photo + glass system (Agriculture AI style) */
+.app-bg-overlay {
   background:
-    radial-gradient(900px 500px at 70% 0%, rgba(165, 214, 111, 0.10), transparent 60%),
-    linear-gradient(180deg, rgba(5, 20, 12, 0.72) 0%, rgba(6, 24, 15, 0.86) 45%, rgba(5, 19, 12, 0.95) 100%);
+    linear-gradient(180deg, rgba(4, 15, 9, 0.78) 0%, rgba(4, 18, 11, 0.5) 34%, rgba(4, 17, 10, 0.62) 66%, rgba(3, 13, 8, 0.9) 100%),
+    radial-gradient(900px 480px at 72% 8%, rgba(165, 214, 111, 0.12), transparent 62%);
 }
 
+.glass,
 .dash-card {
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(13, 38, 24, 0.62);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(21, 49, 33, 0.66) 0%, rgba(9, 28, 18, 0.62) 100%);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+.glass-soft,
 .dash-card-soft {
   border-radius: 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(255, 255, 255, 0.055);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-glass {
+  background: linear-gradient(180deg, rgba(7, 24, 15, 0.9) 0%, rgba(5, 18, 11, 0.86) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.topbar-glass {
+  background: rgba(5, 19, 12, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .thin-scrollbar-dark::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 .thin-scrollbar-dark::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
+}
+
+/* Dark overrides for feature pages that still use legacy brand utility classes */
+.app-dark .text-brand-ink { color: #f3f8f1; }
+.app-dark .text-brand-muted { color: rgba(255, 255, 255, 0.56); }
+.app-dark .text-brand-green { color: #a5d66f; }
+.app-dark .text-brand-forest { color: #cfb86a; }
+.app-dark .bg-white { background-color: rgba(255, 255, 255, 0.05); }
+.app-dark .bg-brand-surface { background-color: rgba(255, 255, 255, 0.04); }
+.app-dark .border-brand-line { border-color: rgba(255, 255, 255, 0.1); }
+.app-dark .border-brand-line\/70 { border-color: rgba(255, 255, 255, 0.07); }
+.app-dark .border-brand-line\/60 { border-color: rgba(255, 255, 255, 0.08); }
+.app-dark .border-brand-line\/80 { border-color: rgba(255, 255, 255, 0.1); }
+.app-dark .border-brand-green { border-color: #a5d66f; }
+.app-dark .divide-brand-line > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.08); }
+.app-dark code {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: #d7eca9;
+}
+.app-dark input[type="date"],
+.app-dark input[type="datetime-local"],
+.app-dark input[type="time"] {
+  color-scheme: dark;
+}
+.app-dark option {
+  background-color: #0c2418;
+  color: #f3f8f1;
+}
+.app-dark select {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.app-dark table { color: rgba(255, 255, 255, 0.84); }
+.app-dark th { color: rgba(255, 255, 255, 0.45); }
+.app-dark td, .app-dark th { border-color: rgba(255, 255, 255, 0.08); }
+.app-dark .text-\[\#a14538\] { color: #fca5a5; }
+.app-dark .text-\[\#8f3d33\] { color: #fecaca; }
+.app-dark .text-\[\#7a5a12\] { color: #fde68a; }
+.app-dark .bg-\[\#fbefed\] { background-color: rgba(239, 68, 68, 0.1); }
+.app-dark .border-\[\#f0d6d2\] { border-color: rgba(248, 113, 113, 0.3); }
+.app-dark .bg-\[\#fbf4df\] { background-color: rgba(251, 191, 36, 0.09); }
+.app-dark .border-\[\#efe2b2\] { border-color: rgba(251, 191, 36, 0.26); }
+.app-dark .bg-\[\#fffaf0\] { background-color: rgba(251, 191, 36, 0.08); }
+.app-dark .border-\[\#eadfb8\] { border-color: rgba(251, 191, 36, 0.24); }
+.app-dark .hover\:bg-\[\#f8faf7\]:hover { background-color: rgba(255, 255, 255, 0.1); }
+.app-dark .hover\:bg-\[\#eef3ee\]:hover { background-color: rgba(255, 255, 255, 0.08); }
+
+/* MapLibre dark chrome */
+.maplibregl-popup-content {
+  background: rgba(8, 26, 16, 0.94) !important;
+  color: #f3f8f1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+.maplibregl-popup-content strong { color: #d7eca9; }
+.maplibregl-popup-tip {
+  border-top-color: rgba(8, 26, 16, 0.94) !important;
+  border-bottom-color: rgba(8, 26, 16, 0.94) !important;
+}
+.maplibregl-popup-close-button {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 16px;
+  padding: 2px 6px !important;
+}
+.maplibregl-ctrl-group {
+  background: rgba(8, 26, 16, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none !important;
+}
+.maplibregl-ctrl-group button + button { border-top-color: rgba(255, 255, 255, 0.1) !important; }
+.maplibregl-ctrl-group button span { filter: invert(1) brightness(1.6); }
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 19, 12, 0.7) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a { color: rgba(255, 255, 255, 0.7) !important; }
+.maplibregl-ctrl-attrib-button { filter: invert(1); }
+
+/* Scanner */
+@keyframes scanLine {
+  0% { top: 6%; opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { top: 92%; opacity: 0.2; }
+}
+.scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #b7ea7a, transparent);
+  box-shadow: 0 0 14px rgba(183, 234, 122, 0.7);
+  animation: scanLine 2.4s ease-in-out infinite alternate;
 }
