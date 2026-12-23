@@ -173,6 +173,21 @@ export const api = {
   createOrder: (payload: Record<string, unknown>) => request<import("@/types").Order>("/orders", { method: "POST", body: JSON.stringify(payload) }),
   updateOrder: (id: string, payload: Record<string, unknown>) => request<import("@/types").Order>(`/orders/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
   intelligenceSummary: () => request<any>("/intelligence/summary"),
+  getAdvisory: (params: import("@/types").AdvisoryParams) => {
+    const q = new URLSearchParams({
+      lat: String(params.lat),
+      lon: String(params.lon),
+      crop: params.crop || "milho",
+    });
+    if (params.plantingDate) q.set("planting_date", params.plantingDate);
+    if (params.areaHa != null && Number.isFinite(params.areaHa) && params.areaHa > 0) q.set("area_ha", String(params.areaHa));
+    return request<import("@/types").Advisory>(`/intelligence/advisory?${q.toString()}`);
+  },
+  geocode: (q: string, limit = 5) =>
+    request<{ results: import("@/types").GeoPlace[] }>(`/intelligence/geocode?q=${encodeURIComponent(q)}&limit=${limit}`),
+  reverseGeocode: (lat: number, lon: number) =>
+    request<{ result: import("@/types").GeoPlace | null }>(`/intelligence/reverse?lat=${encodeURIComponent(String(lat))}&lon=${encodeURIComponent(String(lon))}`),
+  getSatelliteLayers: () => request<{ layers: import("@/types").SatelliteLayer[] }>("/intelligence/satellite-layers"),
   listNotifications: () => request<any[]>("/notifications"),
   syncNotifications: () => request<any>("/notifications/sync", { method: "POST" }),
   markNotificationRead: (id: string) => request<any>(`/notifications/${id}/read`, { method: "PATCH" }),

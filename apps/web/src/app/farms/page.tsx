@@ -28,9 +28,9 @@ import { centroidFromGeometry, polygonFromGeometry, type PolygonGeometry } from 
 type TabId = "registo" | "exploracoes" | "ciclos" | "campo";
 
 const TABS: { id: TabId; label: string; icon: any }[] = [
-  { id: "registo", label: "Mapa e registo", icon: MapPinned },
+  { id: "registo", label: "Mapa e localização", icon: MapPinned },
   { id: "exploracoes", label: "Explorações e parcelas", icon: Layers3 },
-  { id: "ciclos", label: "Ciclos e culturas", icon: Sprout },
+  { id: "ciclos", label: "Culturas e plantio", icon: Sprout },
   { id: "campo", label: "Campo", icon: ClipboardList },
 ];
 
@@ -383,10 +383,11 @@ export default function FarmsPage() {
       {/* Cabeçalho */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A5D66F]">Gestão de base</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">Explorações, parcelas e ciclos</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A5D66F]">Localização no terreno</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">Mapa e localização</h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/55">
-            Registe explorações e parcelas no mapa de satélite, use a sua localização actual e desenhe os limites do terreno.
+            Encontre a sua localização exata (GPS), pesquise um local em Angola, marque no mapa ou introduza coordenadas.
+            Aqui também delimita as parcelas: use a sua posição, desenhe os limites no satélite e a área é calculada automaticamente.
             {activeOrg ? (
               <span className="text-white/70"> Organização: <span className="font-medium text-white">{activeOrg.name}</span>.</span>
             ) : null}
@@ -445,14 +446,16 @@ export default function FarmsPage() {
             <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 pb-3">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <CardIcon icon={MapPinned} /> Mapa das explorações
+                  <CardIcon icon={MapPinned} /> Onde estou e onde estão as parcelas
                 </CardTitle>
                 <CardDescription>
-                  Imagem de satélite real. Escolha uma localidade de Angola, use a sua posição actual ou active as zonas verdes
-                  para identificar explorações agrícolas e áreas florestais próximas.
+                  Imagem de satélite real. Use{" "}
+                  <span className="text-[#D7F29A]">A minha localização</span> para o GPS do dispositivo (com círculo de precisão),
+                  pesquise um local, marque no mapa ou introduza coordenadas. Active as zonas verdes para identificar áreas
+                  agrícolas e florestais próximas (OpenStreetMap).
                 </CardDescription>
               </div>
-              <Link2 href="/satellite" label="Abrir monitorização" />
+              <Link2 href="/satellite" label="Abrir satélite e NDVI" />
             </CardHeader>
             <CardContent>
               <SatelliteMapCard markers={markers} polygons={polygons} height="h-[340px] sm:h-[400px]" className="rounded-2xl border-white/10" />

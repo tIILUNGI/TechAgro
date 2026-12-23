@@ -57,6 +57,22 @@ export function toPolygonGeometry(points: number[][]): PolygonGeometry {
   return { type: "Polygon", coordinates: [closed] };
 }
 
+/** Polígono aproximado de um círculo geodésico (para representar a precisão do GPS). */
+export function circlePolygon(lng: number, lat: number, radiusM: number, steps = 48): [number, number][] {
+  const R = 6378137;
+  const d = Math.max(1, radiusM) / R;
+  const latRad = (lat * Math.PI) / 180;
+  const lngRad = (lng * Math.PI) / 180;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const b = (i / steps) * 2 * Math.PI;
+    const lat2 = Math.asin(Math.sin(latRad) * Math.cos(d) + Math.cos(latRad) * Math.sin(d) * Math.cos(b));
+    const lng2 = lngRad + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(latRad), Math.cos(d) - Math.sin(latRad) * Math.sin(lat2));
+    pts.push([(lng2 * 180) / Math.PI, (lat2 * 180) / Math.PI]);
+  }
+  return pts;
+}
+
 export function positionToPolygon(position: GeolocationPosition, sideMeters = 100): PolygonGeometry {
   const { latitude, longitude } = position.coords;
   const accuracy = Math.max(20, Math.min(500, position.coords.accuracy || 50));

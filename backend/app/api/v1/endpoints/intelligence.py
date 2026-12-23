@@ -1,8 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from app.services import agro_intelligence
 
 from app.core.db import get_db
 from app.core.deps import get_current_user
@@ -23,6 +24,72 @@ router = APIRouter()
 
 def _org_id(current_user: User):
     return None if normalize_role(current_user.role) == "super_admin" else current_user.organization_id
+
+
+@router.get("/intelligence/advisory")
+async def intelligence_advisory(
+    lat: float = Query(..., ge=-90, le=90),
+    lon: float = Query(..., ge=-180, le=180),
+    crop: str = Query("milho", max_length=40),
+    planting_date: date | None = Query(None),
+    area_ha: float | None = Query(None, gt=0, le=1_000_000),
+    current_user: User = Depends(get_current_user),
+):
+    """Recomendações agronómicas calculadas com previsão meteorológica real (Open-Meteo)."""
+    del current_user  # autenticação obrigatória; dados não são específicos de uma organização
+    if crop not in agro_intelligence.CROP_PROFILES:
+        raise HTTPException(status_code=400, detail="Cultura não suportada. Escolha uma das culturas disponíveis.")
+    try:
+        return await agro_intelligence.get_advisory(
+            lat=lat,
+            lon=lon,
+            crop=crop,
+            planting_date=planting_date,
+            area_ha=area_ha,
+        )
+    except agro_intelligence.UpstreamDataError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@router.get("/intelligence/geocode")
+async def intelligence_geocode(
+    q: str = Query(..., min_length=2, max_length=120),
+    limit: int = Query(5, ge=1, le=8),
+    current_user: User = Depends(get_current_user),
+):
+    """Pesquisa de localidades em Angola via OpenStreetMap/Nominatim."""
+    del current_user
+    try:
+        results = await agro_intelligence.search_places(q, limit=limit)
+    except agro_intelligence.UpstreamDataError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {"results": results}
+
+
+@router.get("/intelligence/reverse")
+async def intelligence_reverse(
+    lat: float = Query(..., ge=-90, le=90),
+    lon: float = Query(..., ge=-180, le=180),
+    current_user: User = Depends(get_current_user),
+):
+    """Identificação do local mais próximo para coordenadas GPS."""
+    del current_user
+    try:
+        result = await agro_intelligence.reverse_geocode(lat, lon)
+    except agro_intelligence.UpstreamDataError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {"result": result}
+
+
+@router.get("/intelligence/satellite-layers")
+async def intelligence_satellite_layers(current_user: User = Depends(get_current_user)):
+    """Camadas NDVI oficiais da NASA GIBS disponíveis e respectivas datas."""
+    del current_user
+    try:
+        layers = await agro_intelligence.get_satellite_layers()
+    except agro_intelligence.UpstreamDataError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {"layers": layers}
 
 
 @router.get("/intelligence/summary")

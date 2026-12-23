@@ -25,6 +25,12 @@ Thumbs.db
 # Logs
 *.log
 
+# Runtime local (PIDs e logs das scripts de arranque)
+.run/
+
+# TypeScript incremental
+*.tsbuildinfo
+
 # Docker
 postgres_data/
 

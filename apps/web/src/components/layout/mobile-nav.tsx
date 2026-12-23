@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LogOut, Menu, X } from "lucide-react";
+import { LogOut, Menu, UserRound, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/auth-provider";
 import { TecagroLogo } from "@/components/brand/logo";
@@ -54,6 +54,16 @@ export function MobileNav() {
               </Link>
             );
           })}
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className={cn(
+              "col-span-2 flex items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm transition-colors",
+              isActive("/account") ? "bg-[#A5D66F] font-semibold text-[#0b2616]" : "text-white/75 hover:bg-white/[0.06] hover:text-white"
+            )}
+          >
+            <UserRound size={15} /> Conta e segurança
+          </Link>
           <button
             type="button"
             onClick={() => logout()}

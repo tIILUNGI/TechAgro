@@ -177,3 +177,158 @@ export type StorageReading = { id: string; postharvest_lot_id: string; recorded_
 export type StockItem = { id: string; organization_id: string; postharvest_lot_id?: string | null; product_name: string; quantity_available: number | string; unit: string; status: string; created_at: string; };
 export type MarketListing = { id: string; organization_id: string; stock_item_id: string; title: string; price_per_unit: number | string; currency: string; quantity_listed: number | string; status: string; created_at: string; };
 export type Order = { id: string; organization_id: string; listing_id: string; buyer_name: string; quantity: number | string; status: string; notes?: string | null; created_at: string; };
+
+export type GeoPlace = {
+  display_name: string;
+  short_name: string;
+  name?: string | null;
+  context?: string | null;
+  type?: string | null;
+  lat: number;
+  lon: number;
+  state?: string | null;
+  country?: string | null;
+};
+
+export type SatelliteLayer = {
+  key: string;
+  label: string;
+  short_label: string;
+  description: string;
+  tile_template: string;
+  maxzoom: number;
+  dates: string[];
+  default_date: string;
+  attribution: string;
+};
+
+export type AdvisoryDay = {
+  date: string;
+  weather_code: number | null;
+  weather_label: string;
+  tmax_c: number | null;
+  tmin_c: number | null;
+  rain_mm: number | null;
+  rain_prob_pct: number | null;
+  et0_mm: number | null;
+  kc: number;
+  stage_label: string;
+  etc_mm: number | null;
+  effective_rain_mm: number | null;
+  irrigation_need_mm: number | null;
+  irrigation_need_m3_ha: number | null;
+  irrigation_need_m3: number | null;
+  wind_max_kmh: number | null;
+  gdd?: number | null;
+};
+
+export type AdvisoryAlert = {
+  severity: "critical" | "warning" | "info" | string;
+  category: string;
+  title: string;
+  message: string;
+  recommendation: string;
+};
+
+export type AdvisoryAction = {
+  priority: number;
+  category: string;
+  title: string;
+  detail: string;
+};
+
+export type AdvisorySprayWindow = {
+  start: string;
+  end: string;
+  hours: number;
+  avg_wind_kmh: number;
+  max_gust_kmh: number;
+  avg_temp_c: number;
+  avg_humidity_pct: number;
+  max_rain_prob_pct: number;
+  max_precip_mm: number;
+};
+
+export type Advisory = {
+  generated_at: string;
+  location: { lat: number; lon: number; elevation_m: number | null; timezone: string; model_elevation_note?: string };
+  crop: {
+    key: string;
+    label: string;
+    perennial: boolean;
+    kc_reference: { ini: number; mid: number; end: number };
+    stage_durations_days: number[];
+    heat_threshold_c: number;
+    kc: number;
+    stage_label: string;
+    days_after_planting: number | null;
+    cycle_total_days: number;
+    planting_date: string | null;
+  };
+  current: {
+    time?: string | null;
+    temperature_c: number | null;
+    humidity_pct: number | null;
+    precipitation_mm: number | null;
+    wind_speed_kmh: number | null;
+    wind_gusts_kmh: number | null;
+    weather_code: number | null;
+    weather_label: string;
+    soil_moisture_model_pct: number | null;
+    is_day?: boolean | null;
+  };
+  today: AdvisoryDay;
+  week: {
+    days: AdvisoryDay[];
+    rain_mm: number;
+    et0_mm: number;
+    etc_mm: number;
+    effective_rain_mm: number;
+    irrigation_need_mm: number;
+    irrigation_need_m3_ha: number;
+    irrigation_need_m3: number | null;
+    gdd?: number;
+  };
+  history: {
+    days: AdvisoryDay[];
+    rain_mm: number;
+    et0_mm: number;
+    etc_mm: number;
+    effective_rain_mm: number;
+    irrigation_need_mm: number;
+    irrigation_need_m3_ha: number;
+    irrigation_need_m3: number | null;
+  };
+  spray_windows: AdvisorySprayWindow[];
+  spray_hours_analyzed: number;
+  disease: {
+    level: string;
+    label: string;
+    max_consecutive_hours: number;
+    favorable_hours: number;
+    window_start: string | null;
+    window_end: string | null;
+    hours_analyzed?: number;
+    criteria?: string;
+    message: string;
+  };
+  heat: {
+    threshold_c: number;
+    days_over_threshold: number;
+    dates: string[];
+    max_tmax_c: number | null;
+    label: string;
+  };
+  alerts: AdvisoryAlert[];
+  actions: AdvisoryAction[];
+  sources: Array<{ name: string; url: string; detail: string }>;
+  limitations: string[];
+};
+
+export type AdvisoryParams = {
+  lat: number;
+  lon: number;
+  crop: string;
+  plantingDate?: string;
+  areaHa?: number | null;
+};

@@ -2,13 +2,8 @@ import {
   BrainCircuit,
   LayoutDashboard,
   MapPinned,
-  PackageCheck,
   Satellite,
   ScanEye,
-  Settings,
-  ShoppingBasket,
-  Tractor,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -20,28 +15,28 @@ export type NavItem = {
   roles: string[] | null;
 };
 
+/**
+ * Navegação principal focada em inteligência agrícola.
+ * As páginas legadas de gestão (colheita, pós-colheita, mercado, utilizadores)
+ * continuam acessíveis por URL directa, mas não ocupam a navegação principal.
+ */
 export const APP_NAV: NavItem[] = [
-  { href: "/dashboard", label: "Visão geral", description: "Painel operacional da exploração", icon: LayoutDashboard, roles: null },
-  { href: "/farms", label: "Explorações", description: "Explorações, parcelas e ciclos", icon: MapPinned, roles: null },
-  { href: "/satellite", label: "Monitorização", description: "Satélite, NDVI e clima", icon: Satellite, roles: null },
-  { href: "/vision", label: "Scanner", description: "Visão computacional no campo", icon: ScanEye, roles: null },
-  { href: "/harvest", label: "Colheita", description: "Lotes e rastreabilidade", icon: Tractor, roles: null },
-  { href: "/postharvest", label: "Pós-colheita", description: "Armazenamento e qualidade", icon: PackageCheck, roles: null },
-  { href: "/market", label: "Mercado & Stock", description: "Stock, listagens e encomendas", icon: ShoppingBasket, roles: null },
-  { href: "/intelligence", label: "Inteligência", description: "Alertas, recomendações e notificações", icon: BrainCircuit, roles: null },
-  { href: "/users", label: "Utilizadores", description: "Acessos e perfis da organização", icon: Users, roles: ["org_admin", "admin", "super_admin"] },
-  { href: "/account", label: "Conta", description: "Palavra-passe e auditoria", icon: Settings, roles: null },
+  { href: "/dashboard", label: "Visão geral", description: "Inteligência agrícola do dia", icon: LayoutDashboard, roles: null },
+  { href: "/intelligence", label: "Assistente agronómico", description: "Rega, pulverização, calor e risco fúngico", icon: BrainCircuit, roles: null },
+  { href: "/farms", label: "Mapa e localização", description: "Localização exata, pesquisa e parcelas", icon: MapPinned, roles: null },
+  { href: "/satellite", label: "Satélite e NDVI", description: "Vigor da vegetação em imagens NASA GIBS", icon: Satellite, roles: null },
+  { href: "/vision", label: "Scanner de campo", description: "Diagnóstico visual experimental de plantas", icon: ScanEye, roles: null },
 ];
 
 export const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
-  "/dashboard": { title: "Visão geral", subtitle: "Acompanhe o estado operacional do ecossistema TECAGRO." },
-  "/farms": { title: "Explorações", subtitle: "Registe explorações e parcelas no mapa de satélite." },
-  "/satellite": { title: "Monitorização", subtitle: "Observações NDVI, NDMI, EVI e dados climáticos por parcela." },
-  "/vision": { title: "Scanner", subtitle: "Análise de fruta, cultura, solo ou espaço com visão computacional." },
-  "/harvest": { title: "Colheita", subtitle: "Planeamento e registo de colheitas por lote." },
-  "/postharvest": { title: "Pós-colheita", subtitle: "Qualidade, lotes e armazenamento pós-colheita." },
-  "/market": { title: "Mercado & Stock", subtitle: "Stock, listagens e encomendas ligadas à produção." },
-  "/intelligence": { title: "Inteligência", subtitle: "Alertas e recomendações baseados em regras transparentes." },
+  "/dashboard": { title: "Visão geral", subtitle: "O que precisa de fazer hoje na sua exploração, com base em dados reais." },
+  "/intelligence": { title: "Assistente agronómico", subtitle: "Necessidades de rega, janelas de pulverização e riscos calculados com meteorologia real." },
+  "/farms": { title: "Mapa e localização", subtitle: "Encontre a sua localização exata, pesquise locais em Angola e registe os limites das parcelas." },
+  "/satellite": { title: "Satélite e NDVI", subtitle: "Imagem de satélite real e camadas oficiais de vigor da vegetação (NASA GIBS)." },
+  "/vision": { title: "Scanner de campo", subtitle: "Análise visual experimental de plantas e frutos com explicação e limitações." },
+  "/harvest": { title: "Colheita", subtitle: "Registo legado de colheitas." },
+  "/postharvest": { title: "Pós-colheita", subtitle: "Registo legado de pós-colheita." },
+  "/market": { title: "Mercado & Stock", subtitle: "Registo legado de stock e mercado." },
   "/users": { title: "Utilizadores", subtitle: "Gestão de acessos e perfis da organização." },
   "/account": { title: "Conta", subtitle: "Segurança da conta e registos de auditoria." },
 };

@@ -58,16 +58,16 @@ export function Sidebar() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0b2417]/60 to-[#0b2417]/90" />
           <div className="relative">
             <p className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Sparkles size={15} className="text-[#A5D66F]" /> Assistente IA
+              <Sparkles size={15} className="text-[#A5D66F]" /> Assistente agronómico
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-white/60">
-              Alertas e recomendações a partir dos seus dados reais.
+              Rega, pulverização e alertas calculados com dados reais.
             </p>
             <Link
               href="/intelligence"
               className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[#A5D66F]/15 px-3 py-2 text-xs font-medium text-[#D7F29A] ring-1 ring-[#A5D66F]/25 transition-colors hover:bg-[#A5D66F]/25"
             >
-              Perguntar ao assistente
+              Abrir assistente
             </Link>
           </div>
         </div>

@@ -120,14 +120,20 @@ export function Header() {
             )}
           </Link>
 
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] py-1.5 pl-2 pr-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A5D66F]/20 text-xs font-semibold text-[#CFEA9A] ring-1 ring-[#A5D66F]/30">
-              {initials(user?.full_name)}
-            </div>
-            <div className="hidden text-left sm:block">
-              <div className="max-w-[160px] truncate text-sm font-medium leading-tight text-white">{user?.full_name || "Utilizador"}</div>
-              <div className="max-w-[160px] truncate text-[11px] leading-tight text-white/45">{roleLabel(user?.role)}</div>
-            </div>
+          <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.05] p-1.5 pl-2">
+            <Link
+              href="/account"
+              className="flex items-center gap-2.5 rounded-lg py-1 pr-1.5 transition-colors hover:bg-white/[0.05]"
+              title="Conta e segurança"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A5D66F]/20 text-xs font-semibold text-[#CFEA9A] ring-1 ring-[#A5D66F]/30">
+                {initials(user?.full_name)}
+              </div>
+              <div className="hidden text-left sm:block">
+                <div className="max-w-[160px] truncate text-sm font-medium leading-tight text-white">{user?.full_name || "Utilizador"}</div>
+                <div className="max-w-[160px] truncate text-[11px] leading-tight text-white/45">{roleLabel(user?.role)}</div>
+              </div>
+            </Link>
             <button
               type="button"
               onClick={() => logout()}

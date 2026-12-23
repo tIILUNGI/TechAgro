@@ -5,7 +5,8 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Crosshair, Loader2, MapPin, Pencil, Redo2, Square, Trash2, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { polygonAreaHa, polygonFromGeometry, positionToPolygon, toPolygonGeometry, type PolygonGeometry } from "@/lib/geo";
+import { circlePolygon, polygonAreaHa, polygonFromGeometry, positionToPolygon, toPolygonGeometry, type PolygonGeometry } from "@/lib/geo";
+import { useGeolocation } from "@/lib/geolocation";
 
 type Props = {
   value?: PolygonGeometry | null;
@@ -56,7 +57,7 @@ export function ParcelGeometryEditor({ value, onChange, onAreaChange, height = 3
   const [draft, setDraft] = useState<number[][]>([]);
   const [drawing, setDrawing] = useState(false);
   const [myPos, setMyPos] = useState<{ lng: number; lat: number; accuracy: number } | null>(null);
-  const [locating, setLocating] = useState(false);
+  const { locating, live: liveFix, error: geoError, locate } = useGeolocation();
   const [msg, setMsg] = useState<string | null>(null);
   const [squareSide, setSquareSide] = useState("100");
 
@@ -110,6 +111,9 @@ export function ParcelGeometryEditor({ value, onChange, onAreaChange, height = 3
       map.addLayer({ id: "editor-draft-points", type: "circle", source: "parcel-editor", filter: ["==", ["get", "kind"], "draft-points"], paint: { "circle-radius": 6, "circle-color": "#fbbf24", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
 
       map.addSource("editor-my-location", { type: "geojson", data: { type: "FeatureCollection", features: [] } as any });
+      map.addSource("editor-accuracy", { type: "geojson", data: { type: "FeatureCollection", features: [] } as any });
+      map.addLayer({ id: "editor-accuracy-fill", type: "fill", source: "editor-accuracy", paint: { "fill-color": "#38bdf8", "fill-opacity": 0.12 } });
+      map.addLayer({ id: "editor-accuracy-line", type: "line", source: "editor-accuracy", paint: { "line-color": "#38bdf8", "line-width": 1.5, "line-opacity": 0.8 } });
       map.addLayer({ id: "editor-my-location-halo", type: "circle", source: "editor-my-location", paint: { "circle-radius": 16, "circle-color": "#38bdf8", "circle-opacity": 0.18 } });
       map.addLayer({ id: "editor-my-location-dot", type: "circle", source: "editor-my-location", paint: { "circle-radius": 6, "circle-color": "#38bdf8", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
 
@@ -178,11 +182,21 @@ export function ParcelGeometryEditor({ value, onChange, onAreaChange, height = 3
     if (!map) return;
     const apply = () => {
       const src = map.getSource("editor-my-location") as maplibregl.GeoJSONSource | undefined;
-      if (!src) return;
-      src.setData({
-        type: "FeatureCollection",
-        features: myPos ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [myPos.lng, myPos.lat] } }] : [],
-      } as any);
+      if (src) {
+        src.setData({
+          type: "FeatureCollection",
+          features: myPos ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [myPos.lng, myPos.lat] } }] : [],
+        } as any);
+      }
+      const accSrc = map.getSource("editor-accuracy") as maplibregl.GeoJSONSource | undefined;
+      if (accSrc) {
+        accSrc.setData({
+          type: "FeatureCollection",
+          features: myPos
+            ? [{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [circlePolygon(myPos.lng, myPos.lat, Math.max(5, myPos.accuracy))] } }]
+            : [],
+        } as any);
+      }
     };
     if (map.isStyleLoaded()) apply();
     else map.once("load", apply);
@@ -216,32 +230,20 @@ export function ParcelGeometryEditor({ value, onChange, onAreaChange, height = 3
     setMsg(null);
   }
 
-  function locateMe() {
-    if (!navigator.geolocation) {
-      setMsg("Este dispositivo não suporta geolocalização.");
+  async function locateMe() {
+    setMsg("A obter a sua localização com a máxima precisão disponível...");
+    const fix = await locate();
+    if (!fix) {
+      setMsg(null);
       return;
     }
-    setLocating(true);
-    setMsg("A obter a sua localização...");
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude, accuracy } = pos.coords;
-        setMyPos({ lng: longitude, lat: latitude, accuracy });
-        setLocating(false);
-        setMsg(`Localização obtida (±${Math.round(accuracy)} m). Desenhe a área ou crie uma área em redor da sua posição.`);
-        const map = mapRef.current;
-        if (map) map.flyTo({ center: [longitude, latitude], zoom: 16, duration: 900 });
-      },
-      (err) => {
-        setLocating(false);
-        setMsg(
-          err.code === 1
-            ? "Permissão de localização negada. Active a localização do navegador e tente novamente."
-            : "Não foi possível obter a localização actual. Tente novamente com GPS activo."
-        );
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-    );
+    const { lat, lng, accuracy } = fix;
+    setMyPos({ lng, lat, accuracy });
+    const zoom = accuracy <= 30 ? 17 : accuracy <= 120 ? 16 : accuracy <= 500 ? 14 : 12;
+    const extra = accuracy > 200 ? " Posição aproximada (rede/Wi-Fi); use o mapa para ajustar." : "";
+    setMsg(`Localização obtida (±${Math.round(accuracy)} m).${extra} Desenhe a área ou crie uma área em redor da sua posição.`);
+    const map = mapRef.current;
+    if (map) map.flyTo({ center: [lng, lat], zoom, duration: 900 });
   }
 
   function createSquareAtMyLocation() {
@@ -337,7 +339,13 @@ export function ParcelGeometryEditor({ value, onChange, onAreaChange, height = 3
           </span>
         )}
       </div>
-      {msg && <p className="text-xs leading-relaxed text-[#CFEA9A]">{msg}</p>}
+      {geoError ? (
+        <p className="rounded-xl border border-amber-300/25 bg-amber-400/10 px-3 py-2 text-xs leading-relaxed text-amber-100">{geoError}</p>
+      ) : locating && liveFix ? (
+        <p className="text-xs text-sky-200/80">A afinar GPS... precisão atual ±{Math.round(liveFix.accuracy)} m</p>
+      ) : msg ? (
+        <p className="text-xs leading-relaxed text-[#CFEA9A]">{msg}</p>
+      ) : null}
     </div>
   );
 }
