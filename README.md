@@ -1,206 +1,183 @@
-# TECAGRO — Technical Foundation
+﻿# TECAGRO
 
-TECAGRO is an intelligent agriculture ecosystem for the Angolan and African markets. This repository contains the technical platform foundation plus integrated base modules up to Phase 10 (rules-based intelligence, notifications and CSV exports).
+Plataforma de inteligência agrícola para Angola e mercados africanos.
 
-> Scope note: phases 0–10 are implemented as integrated base slices (real DB/API/UI/tests). Some capabilities remain intentionally limited by external dependencies: SMTP delivery requires configuration, Sentinel/HLS live ingestion is not connected, and the vision model is an experimental baseline (not agronomically validated).
+O TECAGRO ajuda a tomar decisões no campo com base em dados reais: localização exacta do terreno, previsão meteorológica, necessidade de rega, janelas de pulverização, risco de calor e de doenças fúngicas, e visualização de NDVI por satélite. As operações do campo (parcelas, colheitas, pós-colheita, stock/mercado e equipa) também estão integradas, mas a ênfase do produto é a inteligência agrícola.
+
+## Repositório
+
+- GitHub: https://github.com/tIILUNGI/TechAgro.git
+- Branch principal: `main`
+
+## O que o produto faz hoje
+
+### Inteligência agrícola (destaque)
+- **Visão geral** (`/dashboard`): resumo do dia para o local/parcela seleccionada (tempo real, rega, pulverização, risco fúngico, calor, alertas, plano de acção e previsão de 7 dias).
+- **Assistente agronómico** (`/intelligence`): cálculo por localização/cultura/data de plantio/área com:
+  - previsão e condições actuais reais (Open-Meteo, ET0 FAO, humidade do solo 0-7 cm);
+  - coeficientes de cultura FAO-56 (Kc por fase) para várias culturas;
+  - necessidade de rega (mm e m³/ha), balanço hídrico de 7 dias;
+  - janelas de pulverização (vento, rajadas, chuva, temperatura, humidade);
+  - risco fúngico (horas consecutivas favoráveis) e stress por calor (limiar por cultura);
+  - fontes e limitações mostradas na interface.
+- **Mapa e localização** (`/farms`): GPS do dispositivo com precisão ao vivo e círculo de exactidão, pesquisa de locais (Nominatim/OpenStreetMap), coordenadas manuais, marcação por clique no mapa, geocodificação inversa e registo/desenho de parcelas com área calculada.
+- **Satélite e NDVI** (`/satellite`): imagem de satélite (Esri World Imagery) com camadas NDVI oficiais NASA GIBS (MODIS 16 dias / VIIRS 8 dias), selecção de data/compósito, opacidade e legenda.
+- **Scanner de campo** (`/vision`): captura por câmara/ficheiro e análise visual experimental (heurística), com resultado, confiança e limitações explícitas.
+
+### Operações do campo (funcionais, secundárias na navegação)
+- Explorações e parcelas (com geometria).
+- Colheitas.
+- Pós-colheita (lotes, qualidade, armazenamento).
+- Stock e mercado (stock, listagens, encomendas).
+- Equipa e acessos (RBAC básico).
+- Conta e segurança (sessão, palavra-passe).
 
 ## Stack
 
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn-style UI components, MapLibre GL
-- **Backend:** Python, FastAPI, SQLAlchemy 2, Pydantic v2, Alembic
-- **Database:** PostgreSQL + PostGIS
-- **Infrastructure:** Docker Compose (local-first)
+- **Frontend:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, MapLibre GL, lucide-react.
+- **Backend:** Python, FastAPI, SQLAlchemy 2, Pydantic v2, Alembic, JWT (Bearer) + PBKDF2.
+- **Base de dados:** PostgreSQL + PostGIS.
+- **Infra local:** Docker Compose.
+- **Integrações de dados (reais):** Open-Meteo (meteo/ET0), Nominatim/OpenStreetMap (geocodificação), NASA GIBS (NDVI), Esri World Imagery (base satélite).
 
-## Repository structure
+## Estrutura do projecto
 
 ```text
 TechAgro/
-├── apps/
-│   └── web/                 # Next.js dashboard
+├── apps/web/                 # Frontend Next.js
+│   └── src/
+│       ├── app/              # Páginas (dashboard, intelligence, farms, satellite, vision, ...)
+│       ├── components/       # UI, layout, mapa
+│       ├── lib/              # API client, geo, geolocalização, cultivos, navegação
+│       └── types/
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/          # Versioned API endpoints
-│   │   ├── core/            # Config and DB session
-│   │   ├── models/          # SQLAlchemy domain models
-│   │   └── schemas/         # Pydantic schemas
-│   ├── migrations/          # Alembic migrations
-│   ├── tests/
-│   ├── alembic.ini
-│   └── requirements.txt
-├── ai/                      # Reserved for AI pipelines (future phases)
-├── infrastructure/
-│   └── docker/initdb/       # DB init (PostGIS extensions)
-├── docs/
+│   │   ├── api/v1/endpoints/ # Endpoints versionados
+│   │   ├── services/         # Inteligência agrícola, visão, etc.
+│   │   ├── models/           # Modelos SQLAlchemy
+│   │   └── schemas/          # Schemas Pydantic
+│   ├── migrations/           # Alembic
+│   └── tests/                # Pytest
+├── scripts/                  # Arranque/paragem local fiável
+├── docs/                     # Arquitectura, PRD, manual, log
+├── infrastructure/docker/    # Init PostGIS
 ├── docker-compose.yml
-├── .env.example
-└── README.md
+└── .env.example
 ```
 
-## What is implemented (foundation)
+## Arranque rápido (Windows / PowerShell)
 
-### Frontend (apps/web)
-- Professional enterprise dashboard shell (sidebar + header + mobile nav)
-- Organization/user context in header (foundation/dev context)
-- Working navigation for all required pages:
-  - Overview (`/`)
-  - Farms (`/farms`)
-  - Satellite monitoring placeholder (`/satellite`)
-  - Computer vision scanner placeholder (`/vision`)
-  - Harvest management placeholder (`/harvest`)
-  - Post-harvest management placeholder (`/postharvest`)
-  - Intelligence center placeholder (`/intelligence`)
-- Real API integration (no mock responses) for:
-  - Health status
-  - Organization listing/creation (supporting farm flow)
-  - Farm listing/creation
-  - Parcel listing/creation
-- Loading, empty, and error states on data-driven screens
-- MapLibre base map (OpenStreetMap tiles) on overview
+Pré-requisitos: Docker Desktop, Python 3.11+ (testado com 3.14), Node.js LTS.
 
-### Backend (backend)
-- FastAPI app with OpenAPI docs (`/docs`)
-- API versioning under `/api/v1`
-- Endpoints:
-  - `GET /api/v1/health` (includes DB connectivity check)
-  - `POST /api/v1/auth/register` (creates organization + admin user)
-  - `POST /api/v1/auth/login`
-  - `GET /api/v1/auth/me` (Bearer token)
-  - `POST /api/v1/auth/logout`
-  - `POST /api/v1/auth/change-password` (Bearer token)
-  - `GET/POST /api/v1/organizations` (auth required; org-scoped)
-  - `GET/POST/PATCH /api/v1/users` (auth required; admin-managed, org-scoped)
-  - `GET /api/v1/audit-logs` (auth required; admin-scoped)
-  - `GET/POST /api/v1/farms` (auth required; org-scoped)
-  - `GET/POST /api/v1/parcels` (auth required; org-scoped)
-  - `GET/POST/PATCH /api/v1/crop-cycles` (auth required; org-scoped via parcel/farm)
-- JWT auth (Bearer) + PBKDF2 password hashing
-- Basic RBAC permission matrix + organization isolation on endpoints
-- SQLAlchemy models + Pydantic schemas
-- Centralized error handling (validation, DB, unhandled)
-- CORS configured via environment
-
-### Domain models (initial)
-- `Organization` (UUID, timestamps)
-- `User` (UUID, FK to organization)
-- `Farm` (UUID, FK to organization)
-- `Parcel` (UUID, FK to farm, **PostGIS geometry column prepared**, SRID 4326)
-- `CropCycle` (UUID, FK to parcel)
-
-### Database
-- PostgreSQL + PostGIS via Docker Compose
-- Alembic migration: `001_initial_foundation`
-- PostGIS extensions enabled (`postgis`, `pgcrypto`)
-
-## Local setup
-
-### Prerequisites
-- Docker Desktop (running)
-- Python 3.11+ (tested with Python 3.14)
-- Node.js LTS (tested with Node 24)
-
-### 1) Configure environment
-
-Copy the example env file (optional; defaults work for local Docker setup):
-
+1. Criar ambiente (primeira vez):
 ```powershell
 Copy-Item .env.example .env
 Copy-Item .env.example backend\.env
-```
 
-> Note: the default DB port is `5433` to avoid conflicts with an existing local PostgreSQL on `5432`. Change `POSTGRES_PORT` / `DATABASE_URL` if needed.
-
-### 2) Start PostgreSQL + PostGIS
-
-```powershell
-docker compose up -d db
-```
-
-### 3) Backend setup & migrations
-
-```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
 .\.venv\Scripts\pip install -r requirements.txt
 .\.venv\Scripts\alembic upgrade head
+cd ..
+
+cd apps\web
+npm install
+cd ..\..
 ```
 
-### 4) Run backend API
+2. Arrancar tudo (BD + backend + frontend):
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-tecagro.ps1
+```
+
+3. Abrir:
+- App: http://localhost:3000
+- API: http://127.0.0.1:8000
+- Docs API (OpenAPI): http://127.0.0.1:8000/docs
+- Health: http://127.0.0.1:8000/api/v1/health
+
+4. Parar backend/frontend (a BD Docker mantém-se):
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/stop-tecagro.ps1
+```
+
+> A porta da BD por omissão é `5433` (para evitar conflito com PostgreSQL local em `5432`). Ajuste `POSTGRES_PORT` / `DATABASE_URL` se necessário.
+
+## Arranque manual (alternativa)
 
 ```powershell
+docker compose up -d db
+
 cd backend
+.\.venv\Scripts\alembic upgrade head
 .\.venv\Scripts\python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-- API: http://127.0.0.1:8000
-- Docs (OpenAPI): http://127.0.0.1:8000/docs
-- Health: http://127.0.0.1:8000/api/v1/health
-
-### 5) Run frontend
-
 ```powershell
-cd apps/web
-npm install
+cd apps\web
 npm run dev
 ```
 
-- Web: http://localhost:3000
+## Conta de desenvolvimento
 
-## Quick API smoke test (PowerShell)
+Se a base de dados local já tiver sido inicializada com os dados de desenvolvimento:
+- Email: `admin@tecagro.ao`
+- Palavra-passe: `Tecagro123!`
 
-```powershell
-# health
-Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+Também pode criar conta/organização pelo ecrã de registo.
 
-# create organization (required before creating a farm)
-$org = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/organizations -ContentType "application/json" -Body '{"name":"Organização Demo","slug":"organizacao-demo"}'
+## Endpoints principais (API)
 
-# create farm
-$farm = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/v1/farms -ContentType "application/json" -Body ("{\"organization_id\":\"$($org.id)\",\"name\":\"Fazenda Rio Verde\",\"province\":\"Huíla\",\"area_ha\":120.5}")
+- `GET /api/v1/health` - estado da API/BD
+- `POST /api/v1/auth/register` | `/auth/login` | `GET /api/v1/auth/me`
+- `GET/POST /api/v1/farms` | `GET/POST /api/v1/parcels` | `GET/POST/PATCH /api/v1/crop-cycles`
+- `GET /api/v1/intelligence/advisory` - recomendação agronómica (meteo real + FAO-56)
+- `GET /api/v1/intelligence/geocode` - pesquisa de local
+- `GET /api/v1/intelligence/reverse` - geocodificação inversa
+- `GET /api/v1/intelligence/satellite-layers` - camadas/datas NDVI (NASA GIBS)
+- `GET/POST /api/v1/satellite-observations` | `/climate-observations`
+- `POST /api/v1/vision-analyses` - análise visual experimental
+- `GET/POST /api/v1/harvest-batches` | `/postharvest-lots` | `/stock-items` | `/orders`
+- `GET/POST/PATCH /api/v1/users` (admin)
 
-# list farms / parcels
-Invoke-RestMethod http://127.0.0.1:8000/api/v1/farms
-Invoke-RestMethod http://127.0.0.1:8000/api/v1/parcels
-```
+Documentação completa: http://127.0.0.1:8000/docs
 
-## Environment variables
+## Testes e verificação
 
-See `.env.example`. Key variables:
-
-- `DATABASE_URL` — SQLAlchemy connection string (PostgreSQL/psycopg)
-- `POSTGRES_*` — Docker DB bootstrap
-- `CORS_ORIGINS` — allowed frontend origins
-- `NEXT_PUBLIC_API_URL` — frontend API base URL
-
-## Tests
-
-Backend automated tests (pytest) cover health, organization/farm/parcel create+list flows, validation, and parcel GeoJSON geometry round-trip.
-
+Backend (pytest):
 ```powershell
 cd backend
-.\.venv\Scripts\python -m pytest -q
+$env:PYTHONUTF8="1"
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q
 ```
 
-## Notes & limitations (current)
+Frontend (build de produção):
+```powershell
+cd apps\web
+npm run build
+```
 
-- **Auth + basic RBAC + audit implemented** (register/login/me/logout/change-password, JWT Bearer, PBKDF2 password hashing, protected API routes, login UI, user management API/UI, role-based permission checks, org isolation, audit logs for key actions). **Still missing:** forgot-password reset flow, invitation/email verification, full permission matrix per all business modules, broader audit coverage.
-- **Parcel geometry** is stored as PostGIS geometry (GeoJSON accepted/returned). UI includes a basic map click-to-draw polygon editor (no drag/edit vertices, no draw plugin).
-- **Satellite/Climate**: real persistence and index calculation; NASA POWER real import works; Sentinel/HLS live ingestion not connected.
-- **Vision**: real upload/inference/persistence pipeline, but model is experimental baseline (not validated agronomically).
-- **Harvest/Post-harvest/Market/Intelligence**: integrated base slices (real API/DB/UI). Advanced workflows (payments, fleet, certified ML, automated satellite ingestion) remain pending.
-- The overview map uses OpenStreetMap raster tiles (requires internet access).
-- No production deployment hardening yet (secrets management, TLS, rate limiting, observability).
-- `npm audit` reports dependency vulnerabilities in the frontend scaffold (review/update before production).
+## Variáveis de ambiente
 
-## Recommended next engineering task
+Ver `.env.example`. Principais:
+- `DATABASE_URL` - ligação PostgreSQL/SQLAlchemy
+- `POSTGRES_*` - bootstrap da BD Docker
+- `CORS_ORIGINS` - origens permitidas do frontend
+- `NEXT_PUBLIC_API_URL` - URL base da API para o frontend
 
-**Phase 2 (hardening) + Phase 3 start:**
-1. Add password reset flow and account profile management.
-2. Add audit logging for sensitive actions (auth, user/role changes, farm/parcel writes).
-3. Add Farm/Parcel detail pages and Parcel geometry capture/editing (MapLibre Draw + GeoJSON/PostGIS persistence).
-4. Implement Crop and CropCycle CRUD (API + UI) linked to parcels.
-5. Expand tests (audit, geometry edit flows, crop cycle).
+## Limitações conhecidas (honestas)
 
-## License
+- **Geolocalização exacta:** depende do dispositivo/browser. Requer HTTPS ou `localhost` e permissão do utilizador. Em desktop sem GPS a precisão pode ser grosseira; a UI mostra `± m`, círculo de precisão e permite corrigir por mapa/pesquisa/coordenadas.
+- **NDVI:** camada visual oficial NASA GIBS (compósitos MODIS 16 dias / VIIRS 8 dias, ~250 m). Útil para tendência/vigor relativo; não é medição exacta por parcela. Nuvens e resolução limitam a interpretação.
+- **Recomendações agronómicas:** estimativas de apoio à decisão (Open-Meteo + FAO-56). Não substituem observação no campo, sondas/estação local nem aconselhamento técnico.
+- **Scanner de visão:** heurística experimental, não validada agronomicamente.
+- **Operações legadas (colheita/pós-colheita/mercado):** fluxos base funcionais, sem lógica avançada de pagamentos/frota/certificação.
+- **Segurança/produção:** falta hardening de produção (rate limiting, observabilidade, gestão de segredos, SMTP real configurado, etc.). `npm audit` pode reportar vulnerabilidades de dependências.
 
-Internal project foundation (license to be defined).
+## Documentação
+
+- `docs/ARCHITECTURE.md` - arquitectura
+- `docs/PRD.md` - produto/requisitos
+- `docs/TECAGRO_TECHNICAL_MANUAL.md` - manual técnico
+- `docs/DEVELOPMENT_LOG.md` - registo de desenvolvimento e verificação
