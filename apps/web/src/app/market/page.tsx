@@ -68,9 +68,9 @@ export default function MarketPage() {
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-brand-green">Mercado & Stock (Fase 8)</p>
-          <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Stock, listagens e encomendas</h2>
-          <p className="mt-1 text-sm text-brand-muted">Gestão comercial básica integrada com pós-colheita/stock.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A5D66F]">Produção</p>
+          <h2 className="mt-1 text-2xl font-semibold text-white">Stock e mercado</h2>
+          <p className="mt-1 text-sm text-white/60">Acompanhe o stock disponível, publique lotes e registe encomendas da produção.</p>
         </div>
         <Button variant="secondary" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} />Atualizar</Button>
       </div>

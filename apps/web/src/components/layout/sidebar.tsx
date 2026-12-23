@@ -13,6 +13,40 @@ export function Sidebar() {
   const { user, logout } = useAuth();
 
   const items = APP_NAV.filter((item) => !item.roles || item.roles.includes(user?.role || ""));
+  const primary = items.filter((item) => item.section !== "ops");
+  const ops = items.filter((item) => item.section === "ops");
+
+  const renderItem = (item: (typeof items)[number], secondary = false) => {
+    const Icon = item.icon;
+    const active = pathname === item.href || pathname.startsWith(item.href + "/");
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        title={item.description}
+        className={cn(
+          "group flex items-center gap-3 rounded-xl px-3 transition-all duration-150",
+          secondary ? "py-2 text-[12px]" : "py-2.5 text-[13px]",
+          active
+            ? "bg-[#A5D66F] font-semibold text-[#0b2616] shadow-[0_10px_24px_rgba(0,0,0,0.25)]"
+            : secondary
+            ? "text-white/55 hover:bg-white/[0.05] hover:text-white/90"
+            : "text-white/65 hover:bg-white/[0.06] hover:text-white"
+        )}
+      >
+        <span
+          className={cn(
+            "flex items-center justify-center rounded-lg transition-colors",
+            secondary ? "h-7 w-7" : "h-8 w-8",
+            active ? "bg-[#0b2616]/10" : "bg-white/[0.04] group-hover:bg-white/[0.08]"
+          )}
+        >
+          <Icon size={secondary ? 15 : 17} className={active ? "text-[#0b2616]" : "text-white/55 group-hover:text-white/90"} />
+        </span>
+        <span className="truncate">{item.label}</span>
+      </Link>
+    );
+  };
 
   return (
     <aside className="sidebar-glass thin-scrollbar-dark hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[252px] lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-white/[0.08]">
@@ -22,34 +56,14 @@ export function Sidebar() {
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4">
-        {items.map((item) => {
-          const Icon = item.icon;
-          const active = pathname === item.href || pathname.startsWith(item.href + "/");
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={item.description}
-              className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] transition-all duration-150",
-                active
-                  ? "bg-[#A5D66F] font-semibold text-[#0b2616] shadow-[0_10px_24px_rgba(0,0,0,0.25)]"
-                  : "text-white/65 hover:bg-white/[0.06] hover:text-white"
-              )}
-            >
-              <span
-                className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
-                  active ? "bg-[#0b2616]/10" : "bg-white/[0.04] group-hover:bg-white/[0.08]"
-                )}
-              >
-                <Icon size={17} className={active ? "text-[#0b2616]" : "text-white/55 group-hover:text-white/90"} />
-              </span>
-              <span className="truncate">{item.label}</span>
-            </Link>
-          );
-        })}
+      <nav className="flex-1 px-3 py-4">
+        <div className="space-y-1">{primary.map((item) => renderItem(item, false))}</div>
+        {ops.length > 0 && (
+          <div className="mt-5 border-t border-white/[0.08] pt-4">
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">Operações do campo</p>
+            <div className="space-y-1">{ops.map((item) => renderItem(item, true))}</div>
+          </div>
+        )}
       </nav>
 
       <div className="mt-auto shrink-0 space-y-2 border-t border-white/[0.08] p-4">

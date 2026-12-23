@@ -105,11 +105,11 @@ export default function UsersPage() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Utilizadores</CardTitle>
+          <CardTitle>Equipa e acessos</CardTitle>
           <CardDescription>Acesso restrito a administradores da organização.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-brand-muted">A sua conta não tem permissão para gerir utilizadores.</p>
+          <p className="text-sm text-white/60">A sua conta não tem permissão para gerir utilizadores.</p>
         </CardContent>
       </Card>
     );
@@ -119,9 +119,9 @@ export default function UsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-brand-green">Administração</p>
-          <h2 className="mt-1 text-2xl font-semibold text-brand-ink">Utilizadores e acessos</h2>
-          <p className="mt-1 max-w-2xl text-sm text-brand-muted">Gestão de utilizadores da organização com controlo de role (RBAC básico no backend).</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A5D66F]">Equipa</p>
+          <h2 className="mt-1 text-2xl font-semibold text-white">Equipa e acessos</h2>
+          <p className="mt-1 max-w-2xl text-sm text-white/60">Adicione pessoas da sua organização e defina o papel de cada uma no acesso à plataforma.</p>
         </div>
         <Button variant="secondary" onClick={load} disabled={loading}>
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
@@ -139,8 +139,8 @@ export default function UsersPage() {
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><UserPlus size={18} className="text-brand-green" />Novo utilizador</CardTitle>
-            <CardDescription>Cria um utilizador na sua organização.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><UserPlus size={18} className="text-[#A5D66F]" />Adicionar pessoa</CardTitle>
+            <CardDescription>Crie um acesso para um membro da sua organização.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleCreate} className="space-y-4">
